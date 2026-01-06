@@ -1,14 +1,14 @@
-# User Journey: <Journey Name>
+# User Journey: <A session in Quest Network>
 
 ## Persona
-- **Name:**  
-- **Archetype:**  
+- **Name:** John Visible
+- **Archetype:**  Gamer/Socialite/Etc...
 
 ## Scenario Overview
-A short paragraph describing the main usage scenario.
+In this scenario, John connects to Quest Network trying to find something interesting to watch, perhaps talk to other people about a specific subject.
 
 ## Entry Point
-How the user first arrives at the product.
+
 
 ## Step-by-Step Journey
 
