@@ -121,6 +121,8 @@ Daily or weekly active use.
 
 ---
 
+![User Journey Diagram](57831983-e1d5-4f20-92d2-3249d3c58dca.png)
+
 ## Summary (for MVP)
 
 * Focus on **fast sign-up, interesting ui**
