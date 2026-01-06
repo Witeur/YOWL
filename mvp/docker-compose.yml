@@ -3,11 +3,14 @@ services:
   databases:
     image: mysql:8.0
     container_name: db
-    restart: restart
+    restart: always
     ports:
       - "6060:3306"
+    env_file:
+      - ./back/.env
     volumes:
       - db_data:/var/lib/mysql
+      - ./Shemat_db:/docker-entrypoint-initdb.d/Shemat_db.sql
   
   backend:
     build:
