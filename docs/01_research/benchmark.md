@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # benchmark.md
 
 ## Context
@@ -105,3 +106,65 @@ Young adults and students seeking purpose-driven and motivating social experienc
 ## Market Positioning Summary
 While most existing social networks optimize for attention, virality, and content volume, this MVP focuses on **intentional engagement, motivation, and personal progress**. It positions itself between traditional social platforms and habit-forming apps by combining community interaction with structured purpose.
 
+=======
+# Benchmark Analysis
+
+## Purpose
+Explain why this benchmark exists and what it evaluates.
+
+## Evaluation Criteria
+List the dimensions used to compare platforms.
+
+- Engagement model
+- Social interaction depth
+- Progression / gamification
+- Community features
+- Accessibility
+- Moderation & safety
+- Scalability
+
+## Benchmarked Products
+List the products or platforms being compared.
+
+- Product A
+- Product B
+- Product C
+
+## Comparison Table
+A high-level comparison across key criteria.
+
+| Platform | Core Concept | Progression | Social Focus | Strengths | Weaknesses |
+|---------|--------------|-------------|--------------|-----------|------------|
+|         |              |             |              |           |            |
+
+## Individual Analysis
+
+### Product A
+- **Overview:**  
+- **Strengths:**  
+- **Weaknesses:**  
+- **Key Takeaways:**  
+
+### Product B
+- **Overview:**  
+- **Strengths:**  
+- **Weaknesses:**  
+- **Key Takeaways:**  
+
+(Repeat as needed)
+
+## Gaps & Opportunities
+What existing products fail to address.
+
+-  
+-  
+
+## Relevance to Our Product
+What lessons apply directly to your product decisions.
+
+-  
+-  
+
+## Summary
+Short conclusion of insights gained.
+>>>>>>> 86c07c5d9a4b670992ee75afda6d51be82bfb72e
