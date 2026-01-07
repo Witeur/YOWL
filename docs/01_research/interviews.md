@@ -53,7 +53,7 @@ These interviews are taken with the main purpose being to find a core issue when
 - Get rid of ads.
 
 ### Key Insight for MVP
-- Better aim content.
+- Better aimed content.
 
 ---
 
