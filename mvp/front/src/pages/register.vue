@@ -3,7 +3,8 @@
     class="page"
     :style="{ backgroundImage: `url(${background})` }"
   >
-    <h2>Sign Up for the Quest of your life</h2>
+    <div class="box">
+    <h2>The Sign - Up Form (Documentation)</h2>
 
     <form @submit.prevent="handleRegister">
       <input
@@ -33,10 +34,12 @@
     </form>
 
     <p v-if="error" class="error">{{ error }}</p>
+    </div>
   </div>
 </template>
 
 <script>
+import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 
 export default {
@@ -94,11 +97,7 @@ export default {
 }
 </script>
 
-<style>
-html, body, #app {
-  height: 100%;
-  margin: 0;
-}
+<style scoped>
 
 .page {
   min-height: 100vh;
@@ -110,11 +109,28 @@ html, body, #app {
   align-items: center;
 }
 
+.box{
+     width: 100%;
+  max-width: 600px;
+
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #FFDE21;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 input {
   display: block;
-  width: 100%;
+  width: 95%;
   margin-bottom: 10px;
   padding: 8px;
+  font-family: 'Rajdhani ';
 }
 
 button {
