@@ -7,19 +7,19 @@
 - **Primary context of use:** Mobile/Desktop ; Daily Short - Long sessions
 
 ## Goals
-- Share the same hobby.
-- Discover new people.
-- Learn new information.
+- Find information about the hobbies they like.
+- Entertain themselves.
+- The act of scrolling.
 
 ## Motivations
 - Enjoys gaming/gaming related hobbies, but not necessarily limited to it.
-- Is focused on effort. 
-- Want to feel accepted and share great moments with others. 
+- Is focused on leisure.
+- To find something new, but not necessarily interact. 
 
 ## Behaviors
 -  Will focus on a specific aspect for long period of times.
--  Will complete objectives daily.
--  Feels less lost when objectives are clear.
+-  Won't necessarily engage with the app options.
+-  Feels less lost when content is aimed at them.
 
 ## Pain Points
 -  Traditional social networks feel boring.
