@@ -10,4 +10,4 @@ COPY . .
 
 EXPOSE 4242
 
-CMD ["npm", "run", "build"]
+CMD ["npm", "run", "dev"]
