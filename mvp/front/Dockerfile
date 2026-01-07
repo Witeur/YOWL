@@ -8,6 +8,6 @@ RUN npm install
 
 COPY . .
 
-EXPOSE 4545
+EXPOSE 4343
 
-CMD ["npm", "run", "build"]
+CMD ["npm", "run", "dev"]
