@@ -1,20 +1,24 @@
 <template>
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
+    <header class="header">
+      <img :src='lg' alt='Logo' class='logo'/>
+      <span>Quest Network</span>
+    </header>
     <div class="box">
     <h2>Login (Clock - In)</h2>
 
     <form @submit.prevent="handleLogin">
       <input
         type="email"
-        placeholder="Email"
+        placeholder="Your Email"
         v-model="email"
         required
       />
 
       <input
         type="password"
-        placeholder="Password"
+        placeholder="Your Secret Password"
         v-model="password"
         required
       />
@@ -32,6 +36,7 @@
 <script>
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
+import lg from '../assets/logo-social-network.png'
 
 export default {
   name: 'Login',
@@ -42,7 +47,7 @@ export default {
       password: '',
       error: '',
       loading: false,
-      background: bg
+      background: bg,lg
     }
   },
 
@@ -88,6 +93,32 @@ export default {
 
 <style scoped>
 
+.header { 
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 12px 24px;
+  background: rgba(10, 16, 40, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #E6E8F0;
+  backdrop-filter: blur(6px);
+
+  font-family:"Orbitron";
+  font-size: 2.0rem;
+
+  z-index: 1000; }
+
+.header span {
+  color: #FFDE21;
+}
+
 .page {
   min-height: 100vh;
   background-size: cover;
@@ -96,6 +127,11 @@ export default {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+h2 {
+  font-family: "Rajdhani";
+  font-size: 1.2rem;
 }
 
 .box{
@@ -119,7 +155,8 @@ input {
   width: 95%;
   margin-bottom: 10px;
   padding: 8px;
-  font-family: 'Rajdhani ';
+  font-family: 'Rajdhani';
+  font-size: 1.2rem;
 
 }
 
@@ -136,6 +173,13 @@ button:disabled {
 .error {
   color: red;
   margin-top: 10px;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 </style>
 
