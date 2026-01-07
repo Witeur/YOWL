@@ -9,21 +9,21 @@
     <form @submit.prevent="handleRegister">
       <input
         type="email"
-        placeholder="Email"
+        placeholder="Your Email"
         v-model="email"
         required
       />
 
       <input
         type="password"
-        placeholder="Password"
+        placeholder="Your Secret Password"
         v-model="password"
         required
       />
 
       <input
         type="password"
-        placeholder="Confirm Password"
+        placeholder="Confirm Your Secret Password"
         v-model="confirmPassword"
         required
       />
