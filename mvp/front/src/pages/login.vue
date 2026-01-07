@@ -2,7 +2,9 @@
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
     <header class="header">
-      <img :src='lg' alt='Logo' class='logo'/>
+      <router-link to="/" class="logo-link">
+        <img :src='lg' alt='Logo' class='logo'/>
+      </router-link>
       <span>Quest Network</span>
     </header>
     <div class="box">
@@ -119,6 +121,15 @@ export default {
   color: #FFDE21;
 }
 
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo-link:hover {
+  opacity: 0.85;
+}
+
 .page {
   min-height: 100vh;
   background-size: cover;
@@ -161,11 +172,12 @@ input {
 }
 
 button {
-  width: 100%;
+  width: 98%;
   padding: 8px;
 }
 
 button:disabled {
+  width: 98%;
   opacity: 0.6;
   cursor: not-allowed;
 }
