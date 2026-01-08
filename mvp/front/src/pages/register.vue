@@ -8,6 +8,12 @@
       <img :src='lg' alt='Logo' class='logo'/>
     </router-link>
       <span>Quest Network</span>
+     <router-link to="/register" class="logo-link">
+        <span>Sign-Up</span>
+      </router-link>
+      <router-link to="/login" class="logo-link">
+        <span>Sign-In</span>
+      </router-link>
     </header>
     <div class="box">
     <h2>The Sign - Up Form (Documentation)</h2>
@@ -68,7 +74,7 @@ export default {
       this.error = ''
 
       if (this.password !== this.confirmPassword) {
-        this.error = 'Passwords do not match'
+        this.error = 'Passwords are not the same'
         return
       }
 
@@ -130,6 +136,15 @@ export default {
 
 .header span {
   color: #FFDE21;
+}
+
+.header a:nth-last-child(2) {
+  margin-left: auto;
+  display: flex;  
+}
+
+.header a:last-child {
+  margin-left: 20px;
 }
 
 .page {
