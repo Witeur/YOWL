@@ -22,3 +22,13 @@ CREATE TABLE IF IS NOT EXISTS follower (
     followed_user_id INT NOT NULL,
     followed_date DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL, 
 );
+CREATE TABLE message (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender VARCHAR(100),
+    receiver VARCHAR(100),
+    content TEXT
+);
+CREATE TABLE likes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+ 
+);
