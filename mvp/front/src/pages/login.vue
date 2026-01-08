@@ -6,6 +6,12 @@
         <img :src='lg' alt='Logo' class='logo'/>
       </router-link>
       <span>Quest Network</span>
+      <router-link to="/register" class="logo-link">
+        <span>Sign-Up</span>
+      </router-link>
+      <router-link to="/login" class="logo-link">
+        <span>Sign-In</span>
+      </router-link>
     </header>
     <div class="box">
     <h2>Login (Clock - In)</h2>
@@ -116,6 +122,16 @@ export default {
   font-size: 2.0rem;
 
   z-index: 1000; }
+
+.header a:nth-last-child(2) {
+  margin-left: auto;
+  display: flex;  
+}
+
+.header a:last-child {
+  margin-left: 20px;
+}
+
 
 .header span {
   color: #FFDE21;
