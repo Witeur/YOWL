@@ -83,10 +83,9 @@ export default {
           return
         }
 
-        // Store authentication token (JWT)
         localStorage.setItem('token', data.token)
 
-        // Redirect or update state here
+        
         alert('Login successful')
 
       } catch (err) {

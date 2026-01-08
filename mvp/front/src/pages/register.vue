@@ -74,7 +74,7 @@ export default {
       this.error = ''
 
       if (this.password !== this.confirmPassword) {
-        this.error = 'Passwords do not match'
+        this.error = 'Passwords are not the same'
         return
       }
 
