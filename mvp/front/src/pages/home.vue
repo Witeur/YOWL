@@ -4,6 +4,13 @@
     <div class="headband">
       <img :src="logo" alt="Mon image" class="mon-image" />
       <span>Quest Network</span>
+        <div class="search">
+            <input type="text" name="search" placeholder="Search something" class="search-bar">
+            <button>
+                <label for="search">🔍</label>
+                <div class="search-icon"></div>
+            </button>
+        </div>
     </div>
     <div class="bottom-row">
       <div class="left-box"></div>
@@ -107,6 +114,18 @@ export default {
   background-color: rgba(10, 16, 40, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
-
-
+.search-bar{
+height: 30px;
+width: 400px;
+border-radius: 50px;
+position: center;
+margin-left: auto;
+}
+.search-icon{
+height: 10px;
+width: 20px;
+position: center;
+font-size: 2.6rem;
+placeholder: "negga;"
+}
 </style>
