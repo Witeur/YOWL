@@ -2,8 +2,16 @@
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
     <header class="header">
-      <img :src='lg' alt='Logo' class='logo'/>
+      <router-link to="/" class="logo-link">
+        <img :src='lg' alt='Logo' class='logo'/>
+      </router-link>
       <span>Quest Network</span>
+      <router-link to="/register" class="logo-link">
+        <span>Sign-Up</span>
+      </router-link>
+      <router-link to="/login" class="logo-link">
+        <span>Sign-In</span>
+      </router-link>
     </header>
     <div class="box">
     <h2>Login (Clock - In)</h2>
@@ -75,10 +83,9 @@ export default {
           return
         }
 
-        // Store authentication token (JWT)
         localStorage.setItem('token', data.token)
 
-        // Redirect or update state here
+        
         alert('Login successful')
 
       } catch (err) {
@@ -115,8 +122,27 @@ export default {
 
   z-index: 1000; }
 
+.header a:nth-last-child(2) {
+  margin-left: auto;
+  display: flex;  
+}
+
+.header a:last-child {
+  margin-left: 20px;
+}
+
+
 .header span {
   color: #FFDE21;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo-link:hover {
+  opacity: 0.85;
 }
 
 .page {
@@ -161,11 +187,12 @@ input {
 }
 
 button {
-  width: 100%;
+  width: 98%;
   padding: 8px;
 }
 
 button:disabled {
+  width: 98%;
   opacity: 0.6;
   cursor: not-allowed;
 }
