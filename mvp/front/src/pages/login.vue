@@ -31,7 +31,7 @@
         required
       />
 
-      <button type="submit" :disabled="loading">
+      <button type="submit" class="button" :disabled="loading">
         {{ loading ? 'Logging in...' : 'Login' }}
       </button>
     </form>
@@ -145,6 +145,11 @@ export default {
   opacity: 0.85;
 }
 
+.button{
+  font-family:'Rajdhani';
+  font-size: 1.2rem
+}
+
 .page {
   min-height: 100vh;
   background-size: cover;
@@ -200,6 +205,8 @@ button:disabled {
 .error {
   color: red;
   margin-top: 10px;
+  font-family: 'Rajdhani';
+  font-size: 1.2rem;
 }
 
 .logo {

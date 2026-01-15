@@ -20,7 +20,7 @@
 
     <form @submit.prevent="handleRegister">
       <input
-        type="pseudonym"
+        type="text"
         placeholder="Your Pseudonym"
         v-model="pseudonym"
         required
@@ -47,7 +47,7 @@
         required
       />
 
-      <button type="submit" :disabled="loading">
+      <button type="submit" class="button" :disabled="loading">
         {{ loading ? 'Creating account...' : 'Register' }}
       </button>
     </form>
@@ -95,6 +95,7 @@ export default {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            pseudonym: this.pseudonym,
             email: this.email,
             password: this.password
           })
@@ -220,6 +221,13 @@ button:disabled {
 .error {
   color: red;
   margin-top: 10px;
+  font-family: 'Rajdhani';
+  font-size: 1.2rem;
+}
+
+.button{
+  font-family:'Rajdhani';
+  font-size: 1.2rem
 }
 
 .logo {
