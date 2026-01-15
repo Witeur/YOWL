@@ -13,6 +13,15 @@
         <span>Login</span>
       </router-link>
     </header>
+
+    <div class="box">
+      <h1>All Achievements</h1>
+      <ul>
+        <li v-for="item in items" :key="item">
+      {{ item }}
+    </li>
+  </ul>
+    </div>
     </div>
 </template>
 
@@ -26,6 +35,7 @@ import lg from '../assets/logo-social-network.png'
     
   data() {
     return {
+      items: ['Achievement 1', 'Achievement 2', 'Achievement 3'],
       background: bg,lg
     }
   }
@@ -81,13 +91,19 @@ import lg from '../assets/logo-social-network.png'
 }
 
 .page {
-  min-height: 100vh;
+  padding-top: 125px;
+   min-height: 100vh;
   background-size: cover;
   background-position: center;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+}
+
+h1 {
+  font-family : "Rajdhani";
+  font-size: 2.5rem;
+  color: #FFDE21;
 }
 
 h2 {
@@ -96,19 +112,21 @@ h2 {
 }
 
 .box{
-     width: 100%;
-  max-width: 600px;
+  
+    flex: 1;
+  width: 100%;
+  max-width: none;
 
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-
+  border-radius: 0;
+  background-color: #e6e8f02d;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   border-left: 6px solid #FFDE21;
 
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  width: 100vw;
+}
+
+.box h1 {
+  text-align: center;
 }
 
 input {
