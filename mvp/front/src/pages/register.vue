@@ -9,16 +9,23 @@
     </router-link>
       <span>Quest Network</span>
      <router-link to="/register" class="logo-link">
-        <span>Sign-Up</span>
+        <span>Register</span>
       </router-link>
       <router-link to="/login" class="logo-link">
-        <span>Sign-In</span>
+        <span>Login</span>
       </router-link>
     </header>
     <div class="box">
     <h2>The Sign - Up Form (Documentation)</h2>
 
     <form @submit.prevent="handleRegister">
+      <input
+        type="pseudonym"
+        placeholder="Your Pseudonym"
+        v-model="pseudonym"
+        required
+      />
+
       <input
         type="email"
         placeholder="Your Email"
@@ -60,6 +67,7 @@ export default {
 
   data() {
     return {
+      pseudonym: '',
       email: '',
       password: '',
       confirmPassword: '',
