@@ -16,27 +16,35 @@
 
     <div class="box">
       <h1>All Achievements</h1>
-      <ul>
-        <li v-for="item in items" :key="item">
-      {{ item }}
-    </li>
-  </ul>
-    </div>
+    <div
+  v-for="achievement in achievements"
+  :key="achievement.id"
+  class="achievement-box"
+  :class="{ locked: !unlocked.includes(achievement.id) }"
+>
+  {{ achievement.title }}
+</div>
+  </div>
     </div>
 </template>
 
 <script>
+import { achievements } from '../achievements/achievements'
+import { achievementsState } from '../achievements/achievementsState'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
 
     export default {
   name: 'Achievements',
+
     
   data() {
     return {
-      items: ['Achievement 1', 'Achievement 2', 'Achievement 3'],
-      background: bg,lg
+      achievements,
+      unlocked: achievementsState.unlocked,
+      background: bg,
+      lg : lg
     }
   }
 }
@@ -161,4 +169,27 @@ button:disabled {
   object-fit: cover;
   border-radius: 6px;
 }
+
+.achievement-box {
+  margin-left: 40px;
+  width: 80vw;
+  height: 2.5rem;
+  background-color: #ffde21;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  font-family: "Rajdhani";
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding-left: 20px;
+}
+
+.achievement-box.locked {
+  background-color: #999;
+  opacity: 0.5;
+}
+
+
 </style>
