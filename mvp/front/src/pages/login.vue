@@ -7,10 +7,10 @@ fgg<template>
       </router-link>
       <span>Quest Network</span>
       <router-link to="/register" class="logo-link">
-        <span>Sign-Up</span>
+        <span>Register</span>
       </router-link>
       <router-link to="/login" class="logo-link">
-        <span>Sign-In</span>
+        <span>Login</span>
       </router-link>
     </header>
     <div class="box">
