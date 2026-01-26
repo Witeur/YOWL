@@ -73,7 +73,8 @@ export default {
       confirmPassword: '',
       error: '',
       loading: false,
-      background: bg,lg
+      background: bg,
+      lg: lg
     }
   },
 
@@ -89,7 +90,7 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('https://api.example.com/register', {
+        const response = await fetch('http://localhost:4242/api/register', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -109,6 +110,7 @@ export default {
         }
 
         alert('Account created successfully')
+        this.$router.push('/login');
       } catch (err) {
         this.error = 'Unable to connect to server'
       } finally {

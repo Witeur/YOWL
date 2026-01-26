@@ -65,6 +65,8 @@ CREATE TABLE IF NOT EXISTS user_mission (
     FOREIGN KEY (mission_id) REFERENCES mission(mission_id) ON DELETE CASCADE
 );
 
+
+
 CREATE TABLE IF NOT EXISTS private_messages (
     message_id INT AUTO_INCREMENT,
     sender_id INT NOT NULL,

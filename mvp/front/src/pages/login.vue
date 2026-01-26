@@ -55,7 +55,8 @@ export default {
       password: '',
       error: '',
       loading: false,
-      background: bg,lg
+      background: bg,
+      lg: lg
     }
   },
 
@@ -65,7 +66,7 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('https://api.example.com/login', {
+        const response = await fetch('http://localhost:4242/api/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -87,6 +88,8 @@ export default {
 
         
         alert('Login successful')
+        this.$router.push('/home');
+
 
       } catch (err) {
         this.error = 'Unable to connect to server'
