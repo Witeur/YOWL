@@ -1,4 +1,4 @@
-<template>
+fgg<template>
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
     <header class="header">
