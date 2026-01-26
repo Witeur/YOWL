@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 import express from 'express';
-import { router } from './config/index.router.mjs';
+// import { router } from './config/index.router.mjs';
 import cors from 'cors';
 dotenv.config();
 const mvp = express();
@@ -13,7 +13,7 @@ mvp.use(cors({
 }));
 mvp.use(express.json());
 
-mvp.use("/api", router);
+// mvp.use("/api", router);
 
 mvp.listen(port, () => {
   console.log(`Server running on port 4242 : http://localhost:${port}`);
