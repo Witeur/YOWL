@@ -6,16 +6,10 @@
         <img :src='lg' alt='Logo' class='logo'/>
       </router-link>
       <span>Quest Network</span>
-      <router-link to="/register" class="logo-link">
-        <span>Register</span>
-      </router-link>
-      <router-link to="/login" class="logo-link">
-        <span>Login</span>
-      </router-link>
+      <h1>Achievements</h1>
     </header>
 
     <div class="box">
-      <h1>All Achievements</h1>
     <div
   v-for="achievement in achievements"
   :key="achievement.id"
@@ -53,8 +47,9 @@ import lg from '../assets/logo-social-network.png'
 </script>
 
 <style scoped>
-    .header { 
-  position: fixed;
+    .header {
+  position: fixed;    
+  height:125px; 
   top: 0;
   left: 0;
   right: 0;
@@ -75,19 +70,17 @@ import lg from '../assets/logo-social-network.png'
 
   z-index: 1000; }
 
-.header a:nth-last-child(2) {
-  margin-left: auto;
-  display: flex;  
-}
-
-.header a:last-child {
-  margin-left: 20px;
-}
-
 
 .header span {
   color: #FFDE21;
 }
+
+.header h1 {
+  line-height: 1;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 
 .logo-link {
   display: flex;
@@ -103,13 +96,14 @@ import lg from '../assets/logo-social-network.png'
    min-height: 100vh;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
 
   display: flex;
   flex-direction: column;
 }
 
 h1 {
-  font-family : "Rajdhani";
+  font-family : "Orbitron";
   font-size: 2.5rem;
   color: #FFDE21;
 }
@@ -120,15 +114,17 @@ h2 {
 }
 
 .box{
-  
-    flex: 1;
+  position: fixed;
+  flex: 1;
   width: 100%;
+  height:100%;
   max-width: none;
 
   border-radius: 0;
   background-color: #e6e8f02d;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   border-left: 6px solid #FFDE21;
+  padding-top: 100px;
 
   width: 100vw;
 }
