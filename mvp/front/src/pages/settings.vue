@@ -82,10 +82,14 @@ export default {
     return {
       activeSection: 'general',
       background: bg,
-      lg: lg
+      lg: lg,
+      profile: {
+        username: '',
+        email: '',
+        description:''
     }
   }
-}
+}}
 </script>
 
 <style scoped>
