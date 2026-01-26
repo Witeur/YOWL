@@ -27,4 +27,5 @@ CREATE TABLE likes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user VARCHAR(100),
     post VARCHAR(100)
+    
 );
