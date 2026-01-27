@@ -64,6 +64,23 @@ CREATE TABLE IF NOT EXISTS user_mission (
     FOREIGN KEY (mission_id) REFERENCES mission(mission_id) ON DELETE CASCADE
 );
 
+INSERT INTO mission (title, description, reward_point, is_active)
+VALUES
+  (
+    'FIRST TASK',
+    'Create your first post',
+    TRUE
+  ),
+  (
+    'NEW EMPLOYEE',
+    'Log into Quest Network for the first time',
+    TRUE
+  ),
+  (
+    'MISTAKES WERE MADE',
+    'Delete a post',
+    TRUE
+  );
 
 
 CREATE TABLE IF NOT EXISTS private_messages (
