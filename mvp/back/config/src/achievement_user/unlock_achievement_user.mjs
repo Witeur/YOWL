@@ -25,12 +25,12 @@ router.post('/unlock', async (req, res) => {
 
     const db = await dbconnect()
 
-    await db.query(
-      'INSERT IGNORE INTO user_mission (user_id, mission_id) VALUES (?, ?)'
+    const [result] = await db.query(
+      'INSERT IGNORE INTO user_mission (user_id, mission_id) VALUES (?, ?)',
       [userId, mission_id]
     )
 
-    res.status(201).json({ success: true })
+    res.status(200).json({ success: true , unlocked: result.affectedRows === 1})
   } catch (err) {
     console.error(err)
     res.status(500).json({ error: 'Database error' })
