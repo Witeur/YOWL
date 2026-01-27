@@ -52,13 +52,14 @@
           </button>
         </div>
         <div class="box-topic">
-          <div class="button-topic">
+          <div class="button-topic" @click="openPopup('topic')">
             <span>
               <img :src="assets.add" class="icon-new">
               <h2 class="topic-text">Create a custom Topic</h2>
             </span>
           </div>
         </div>
+
         <div class="box-history-feed"></div>
       </div>
       <div class="middle-space"></div>
@@ -74,6 +75,7 @@
       <p>Aucune notification pour le moment.</p>
       <button @click="closePopup">Fermer</button>
     </div>
+    
 
     <!-- Popup Profil -->
     <div v-if="activePopup === 'profile'" class="popup-profil">
@@ -88,12 +90,15 @@
       <p class="popup-texte texte-name-age">Name : Enzo</p>
       <p class="popup-texte texte-name-age">Age : 18</p>
       </div>
-      <div> </div>
-      <div> </div>
+      <div> 
+        <p>Mood : good</p>
+      </div>
+      <div>
+        <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
       <div> </div>
       
     
-      <p>Statut : Connecté</p>
+      
       <button @click="closePopup">Fermer</button>
     </div>
 
