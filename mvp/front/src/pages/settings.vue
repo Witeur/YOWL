@@ -14,13 +14,6 @@
   <aside class="settings-sidebar">
   <ul>
     <li
-      :class="{ active: activeSection === 'general' }"
-      @click="activeSection = 'general'"
-    >
-      General
-    </li>
-
-    <li
       :class="{ active: activeSection === 'account' }"
       @click="activeSection = 'account'"
     >
@@ -46,15 +39,19 @@
 
   <main class="settings-content">
 
-  <section v-if="activeSection === 'general'">
-    <h2>General</h2>
-    <p>General preferences go here.</p>
-  </section>
-
   <section v-if="activeSection === 'account'">
-    <h2>Account</h2>
-    <p>Username, email, profile info.</p>
-  </section>
+  <h2>Account</h2>
+
+  <label>Username</label>
+  <input v-model="profile.username" disabled />
+
+  <label>Email</label>
+  <input v-model="profile.email" disabled />
+
+  <label>Description</label>
+  <input v-model="profile.description" />
+</section>
+
 
   <section v-if="activeSection === 'customization'">
     <h2>Customization</h2>
@@ -80,7 +77,7 @@ export default {
 
   data() {
     return {
-      activeSection: 'general',
+      activeSection: 'account',
       background: bg,
       lg: lg,
       profile: {
@@ -89,7 +86,27 @@ export default {
         description:''
     }
   }
-}}
+},
+
+mounted() {
+    this.fetchAccount()
+  },
+
+methods:{
+    async fetchAccount() {
+      try {
+        const res = await fetch('http://localhost:4242/api/account', {
+          credentials: 'include'
+        })
+        const data = await res.json()
+
+        this.profile = data
+      } catch (err) {
+        console.error('Failed to fetch account', err)
+      }
+    }
+}
+}
 </script>
 
 <style scoped>

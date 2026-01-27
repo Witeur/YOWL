@@ -6,19 +6,6 @@ import Home from '../pages/home.vue'
 import Achievements from '../pages/achievements.vue'
 import Settings from '../pages/settings.vue'
 
-const publicPages = ['/', '/login', '/register'];
-
-router.beforeEach((to, from, next) => {
-  const authRequired = !publicPages.includes(to.path);
-  const token = localStorage.getItem('token'); 
-
-  if (authRequired && !token) {
-    return next('/login');
-  }
-
-  next();
-});
-
 
 const routes = [
   { path : '/', name: 'home', component : Home},

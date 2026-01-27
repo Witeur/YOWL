@@ -79,7 +79,7 @@ export default {
   },
 
   methods: {
-    async handleRegister() {
+    async register() {
       this.error = ''
 
       if (this.password !== this.confirmPassword) {
