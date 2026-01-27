@@ -18,7 +18,6 @@ CREATE TABLE IF NOT EXISTS post (
     sub_title VARCHAR(250),
     content TEXT NOT NULL,
     user_id INT NOT NULL,
-    due_time DATETIME,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     PRIMARY KEY (id),
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
@@ -52,7 +51,6 @@ CREATE TABLE IF NOT EXISTS mission (
     mission_id INT AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
     description TEXT,
-    reward_point INT DEFAULT 0,
     is_active BOOLEAN DEFAULT TRUE,
     PRIMARY KEY (mission_id)
 );
@@ -65,6 +63,25 @@ CREATE TABLE IF NOT EXISTS user_mission (
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
     FOREIGN KEY (mission_id) REFERENCES mission(mission_id) ON DELETE CASCADE
 );
+
+INSERT INTO mission (title, description, reward_point, is_active)
+VALUES
+  (
+    'FIRST TASK',
+    'Create your first post',
+    TRUE
+  ),
+  (
+    'NEW EMPLOYEE',
+    'Log into Quest Network for the first time',
+    TRUE
+  ),
+  (
+    'MISTAKES WERE MADE',
+    'Delete a post',
+    TRUE
+  );
+
 
 CREATE TABLE IF NOT EXISTS private_messages (
     message_id INT AUTO_INCREMENT,
