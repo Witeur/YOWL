@@ -1,23 +1,27 @@
-export async function unlockAchievement(id, token) {
-  const response = await fetch('http://localhost:3000/achievement/unlock', {
+const API_URL = 'http://localhost:4242/mission'
+
+export async function unlockAchievement(missionId) {
+  const token = localStorage.getItem('token')
+
+  await fetch(`${API_URL}/unlock`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify({ achievement_id: id })
+    body: JSON.stringify({ mission_id: missionId })
   })
-
-  return await response.json()
 }
 
-export async function getUserAchievements(token) {
-  const response = await fetch('http://localhost:3000/achievement/display', {
-    method: 'GET',
+export async function getUserAchievements() {
+  const token = localStorage.getItem('token')
+
+  const res = await fetch(`${API_URL}/display`, {
     headers: {
       'Authorization': `Bearer ${token}`
     }
   })
 
-  return await response.json()
+  const data = await res.json()
+  return data.missions
 }
