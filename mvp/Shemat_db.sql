@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS user (
     id INT AUTO_INCREMENT,
     username VARCHAR(250) NOT NULL,
     password VARCHAR(250) NOT NULL,
-    email VARCHAR(250) NOT NULL UNIQUE,
+    email VARCHAR(250) NOT NULL,
     profile_description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     birth_date DATE,
