@@ -6,32 +6,17 @@ const router = express.Router()
 
 router.get('/display', async (req, res) => {
   try {
-    const { title, description} = req.body
+    const db = await dbconnect();
 
-    let userId
-    try {
-      const token = req.headers.authorization?.split(' ')[1]
-      if (!token) return res.status(401).json({ error: 'Unauthorized' })
+    const [missions] = await db.query(
+      'SELECT mission_id, title, description, reward_point FROM mission'
+    );
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET)
-      userId = decoded?.id
-    } catch {
-      return res.status(401).json({ error: 'Invalid token' })
-    }
-
-
-    const db = await dbconnect()
-
-    await db.query(
-      'SELECT * FROM mission WHERE title = ?, description = ?',
-      [title, description]
-    )
-
-    res.status(201).json({ success: true })
+    res.status(200).json(missions);
   } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Database error' })
+    console.error(err);
+    res.status(500).json({ error: 'Database error' });
   }
-})
+});
 
 export default router
