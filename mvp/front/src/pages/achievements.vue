@@ -6,27 +6,39 @@
         <img :src='lg' alt='Logo' class='logo'/>
       </router-link>
       <span>Quest Network</span>
-      <router-link to="/register" class="logo-link">
-        <span>Register</span>
-      </router-link>
-      <router-link to="/login" class="logo-link">
-        <span>Login</span>
-      </router-link>
+      <h1>Achievements</h1>
     </header>
+
+    <div class="box">
+    <div
+  v-for="achievement in achievements"
+  :key="achievement.id"
+  class="achievement-box"
+  :class="{ locked: !unlocked.includes(achievement.id) }"
+>
+  {{ achievement.title }}
+</div>
+  </div>
     </div>
 </template>
 
 <script>
+import { achievements } from '../achievements/achievements'
+import { achievementsState } from '../achievements/achievementsState'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
 
     export default {
   name: 'Achievements',
+
     
   data() {
     return {
-      background: bg,lg
+      achievements,
+      unlocked: achievementsState.unlocked,
+      background: bg,
+      lg : lg
     }
   }
 }
@@ -35,8 +47,9 @@ import lg from '../assets/logo-social-network.png'
 </script>
 
 <style scoped>
-    .header { 
-  position: fixed;
+    .header {
+  position: fixed;    
+  height:125px; 
   top: 0;
   left: 0;
   right: 0;
@@ -57,19 +70,17 @@ import lg from '../assets/logo-social-network.png'
 
   z-index: 1000; }
 
-.header a:nth-last-child(2) {
-  margin-left: auto;
-  display: flex;  
-}
-
-.header a:last-child {
-  margin-left: 20px;
-}
-
 
 .header span {
   color: #FFDE21;
 }
+
+.header h1 {
+  line-height: 1;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 
 .logo-link {
   display: flex;
@@ -81,13 +92,20 @@ import lg from '../assets/logo-social-network.png'
 }
 
 .page {
-  min-height: 100vh;
+  padding-top: 125px;
+   min-height: 100vh;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+}
+
+h1 {
+  font-family : "Orbitron";
+  font-size: 2.5rem;
+  color: #FFDE21;
 }
 
 h2 {
@@ -96,19 +114,23 @@ h2 {
 }
 
 .box{
-     width: 100%;
-  max-width: 600px;
+  position: fixed;
+  flex: 1;
+  width: 100%;
+  height:100%;
+  max-width: none;
 
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-
+  border-radius: 0;
+  background-color: #e6e8f02d;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   border-left: 6px solid #FFDE21;
+  padding-top: 100px;
 
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  width: 100vw;
+}
+
+.box h1 {
+  text-align: center;
 }
 
 input {
@@ -143,4 +165,27 @@ button:disabled {
   object-fit: cover;
   border-radius: 6px;
 }
+
+.achievement-box {
+  margin-left: 40px;
+  width: 80vw;
+  height: 2.5rem;
+  background-color: #ffde21;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  font-family: "Rajdhani";
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding-left: 20px;
+}
+
+.achievement-box.locked {
+  background-color: #999;
+  opacity: 0.5;
+}
+
+
 </style>
