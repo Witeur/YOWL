@@ -51,7 +51,6 @@ CREATE TABLE IF NOT EXISTS mission (
     mission_id INT AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
     description TEXT,
-    reward_point INT DEFAULT 0,
     is_active BOOLEAN DEFAULT TRUE,
     PRIMARY KEY (mission_id)
 );
