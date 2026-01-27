@@ -24,7 +24,7 @@ router.post('/editpost', async (req, res) => {
     const db = await dbconnect()
 
     await db.query(
-      'UPDATE posts SET title = ?, sub_title = ?, content = ? WHERE id = ? and user_id = ?',
+      'UPDATE post SET title = ?, sub_title = ?, content = ? WHERE id = ? and user_id = ?',
       [title, sub_title || null, content, id, user_id]
     )
 
