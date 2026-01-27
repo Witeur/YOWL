@@ -14,12 +14,34 @@
       </div>
 
       <!-- Groupe des boutons à droite -->
+<<<<<<< HEAD:mvp/front/src/pages/home.vue
+      <div class="right-buttons">
+        <button class="button-challenge" @click="$router.push('/achievements')">
+          <img :src="assets.trophy" class="icon" />
+        </button>
+
+        <button class="button-notification" @click="openPopup('notification')">
+          <img :src="assets.notification" class="icon" />
+        </button>
+
+        <button class="button-settings" @click="$router.push('/settings')">
+          <img :src="assets.setting" class="icon-large" />
+        </button>
+
+
+        <button class="button-profile" @click="openPopup('profile')">
+          <img :src="assets.profile" class="icon" />
+        </button>
+
+      </div>
+=======
         <router-link to="/register" class="logo-link">
         <span>Register</span>
       </router-link>
       <router-link to="/login" class="logo-link">
         <span>Login</span>
       </router-link>
+>>>>>>> fc511210f3a81abf357956ac31767d74b816b97a:mvp/front/src/pages/home-dis.vue
     </div>
 
     <div class="bottom-row">
