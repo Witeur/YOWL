@@ -23,7 +23,7 @@ router.post('/createpost', async (req, res) => {
     const db = await dbconnect()
 
     await db.query(
-      'INSERT INTO posts (title, sub_title, content, user_id) VALUES (?, ?, ?, ?)',
+      'INSERT INTO post (title, sub_title, content, user_id) VALUES (?, ?, ?, ?)',
       [title, sub_title || null, content, userId]
     )
 

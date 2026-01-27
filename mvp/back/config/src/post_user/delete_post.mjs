@@ -22,7 +22,7 @@ router.delete('/deletepost', async (req, res) => {
     const db = await dbconnect()
 
     await db.query(
-      'DELETE * from posts WHERE user_id = ? and id = ?',
+      'DELETE * from post WHERE user_id = ? and id = ?',
       [user_id, id]
     )
 
