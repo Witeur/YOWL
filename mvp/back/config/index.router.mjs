@@ -1,3 +1,8 @@
-import { Router } from 'express';
-import express from express;
-export const Router = express.Router();
+import express, { Router } from "express";
+import { router as userRouter} from "./connect_user/user.mjs"
+
+const router = Router();
+
+router.use("/config", userRouter);
+
+export default router;
