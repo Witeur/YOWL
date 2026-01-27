@@ -18,7 +18,6 @@ CREATE TABLE IF NOT EXISTS post (
     sub_title VARCHAR(250),
     content TEXT NOT NULL,
     user_id INT NOT NULL,
-    due_time DATETIME,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     PRIMARY KEY (id),
     FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
