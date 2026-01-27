@@ -8,10 +8,10 @@ router.get('/getpost', async (req, res) => {
     const db = await dbconnect();
 
     const [posts] = await db.query(
-      'SELECT mission_id, title, description, reward_point FROM mission'
+      'SELECT id, title, sub_title, content, user_id, created_at FROM post ORDER BY created_at DESC'
     );
 
-    res.status(200).json(missions);
+    res.status(200).json(posts);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
