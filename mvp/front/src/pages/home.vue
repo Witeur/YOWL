@@ -1,7 +1,7 @@
 <template>
-  <div class="container" :style="{ backgroundImage: `url(${bg})` }">
+  <div class="container" :style="{ backgroundImage: `url(${assets.bg})` }">
     <div class="headband">
-      <img :src="logo" alt="Mon image" class="my-image" />
+      <img :src="assets.logo" alt="Mon image" class="my-image" />
       <span>Quest Network</span>
 
       <div class="search-container">
@@ -15,21 +15,23 @@
 
       <!-- Groupe des boutons à droite -->
       <div class="right-buttons">
-        <button class="button-challenge">
-          <img :src="trophy" class="icon" />
+        <button class="button-challenge" @click="$router.push('/achievements')">
+          <img :src="assets.trophy" class="icon" />
         </button>
 
-        <button class="button-notification">
-          <img :src="notification" class="icon" />
+        <button class="button-notification" @click="openPopup('notification')">
+          <img :src="assets.notification" class="icon" />
         </button>
 
-        <button class="button-settings">
-          <img :src="setting" class="icon-large" />
+        <button class="button-settings" @click="$router.push('/settings')">
+          <img :src="assets.setting" class="icon-large" />
         </button>
 
-        <button class="button-profile">
-          <img :src="profile" class="icon">
+
+        <button class="button-profile" @click="openPopup('profile')">
+          <img :src="assets.profile" class="icon" />
         </button>
+
       </div>
     </div>
 
@@ -38,13 +40,13 @@
         <div class="box-new-popular">
           <button class="button-new">
             <span>
-              <img :src="newpaper" class="icon-new">
+              <img :src="assets.newpaper" class="icon-new">
               <h3 class="new-popular-text">New</h3>
             </span>
           </button>
           <button class="button-popular">
             <span>
-              <img :src="fire" class="icon-new">
+              <img :src="assets.fire" class="icon-new">
               <h3 class="new-popular-text">Popular</h3>
             </span>
           </button>
@@ -52,7 +54,7 @@
         <div class="box-topic">
           <div class="button-topic">
             <span>
-              <img :src="add" class="icon-new">
+              <img :src="assets.add" class="icon-new">
               <h2 class="topic-text">Create a custom Topic</h2>
             </span>
           </div>
@@ -63,6 +65,38 @@
       <div class="right-box"></div>
       <div class="middle-space"></div>
     </div>
+        <!-- Overlay -->
+    <div v-if="activePopup" class="overlay" @click="closePopup"></div>
+
+    <!-- Popup Notification -->
+    <div v-if="activePopup === 'notification'" class="popup-notifacation">
+      <h3>Notifications</h3>
+      <p>Aucune notification pour le moment.</p>
+      <button @click="closePopup">Fermer</button>
+    </div>
+
+    <!-- Popup Profil -->
+    <div v-if="activePopup === 'profile'" class="popup-profil">
+      
+      <div> 
+        <div class="popup-avatar">
+          <img :src="assets.profile" class="popup-avatar-img" alt="Avatar utilisateur" />
+        </div>
+        <h2 class="popup-texte">Profil</h2>
+      </div>
+      <div> 
+      <p class="popup-texte texte-name-age">Name : Enzo</p>
+      <p class="popup-texte texte-name-age">Age : 18</p>
+      </div>
+      <div> </div>
+      <div> </div>
+      <div> </div>
+      
+    
+      <p>Statut : Connecté</p>
+      <button @click="closePopup">Fermer</button>
+    </div>
+
   </div>
 </template>
 
@@ -81,24 +115,33 @@ import add from '../assets/+.png'
 
 export default {
   name: 'App',
+
   data() {
     return {
-      logo: logo,
-      bg: bg,
-      notification: notification,
-      setting: setting,
-      trophy: trophy,
-      profile: profile,
-      newpaper: newpaper,
-      fire: fire,
-      add: add
-      
+      assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
+    activePopup: null
     };
   },
+
+
+  methods: {
+    // 🔥 AJOUT IMPORTANT
+    openPopup(type) {
+      this.activePopup = type;
+    },
+
+    closePopup() {
+      this.activePopup = null;
+    }
+  }
 };
 </script>
 
+
 <style>
+
+
+
 .icon{
   height: 60%;
 }
@@ -165,7 +208,7 @@ export default {
 
 .left-box {
   margin-top: 30px;
-  width: 15%;
+  flex: 0 0 15%;
   background-color: rgba(10, 16, 40, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
@@ -174,15 +217,16 @@ export default {
 }
 
 .middle-space {
-  width: 18%;
+  flex: 0 0 18%;
   background-color: transparent;
 }
 
 .right-box {
   margin-top: 30px;
-  width: 49%;
+  flex: 1;
   background-color: rgba(10, 16, 40, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: transparent;
 }
 
 /* Styles pour la barre de recherche et le bouton */
@@ -239,21 +283,9 @@ export default {
   justify-content: center;
 }
 
-.button-profile {
-  background-color: transparent;
-  cursor: pointer;
-}
-
-.button-settings {
-  background-color: transparent;
-  cursor: pointer;
-}
-
-.button-notification {
-  background-color: transparent;
-  cursor: pointer;
-}
-
+.button-profile,
+.button-settings,
+.button-notification,
 .button-challenge {
   background-color: transparent;
   cursor: pointer;
@@ -368,6 +400,83 @@ export default {
   margin: 0;
   font-size: 1rem;
   color: white;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.popup-notifacation {
+  position: fixed;
+  top: 220px;
+  left: 91%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 16, 40, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  min-width: 280px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 11;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.popup-profil{
+  position: fixed;
+  top: 290px;
+  left: 91%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 280px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 11;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.popup-avatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.popup-avatar-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: black;
+}
+
+.popup-texte {
+  display: flex;
+  justify-content: center; /* optionnel */
+  gap: 10px; /* espace entre les <p>, optionnel */
+  text-align: center;
+}
+
+.popup-texte p {
+  margin: 0; /* pour éviter les marges par défaut */
+}
+
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@media (max-width: 1100px) {
+  .left-box {
+    display: none;
+  }
+  .right-box {
+    width: 100%;
+  }
 }
 
 
