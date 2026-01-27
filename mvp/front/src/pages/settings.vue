@@ -4,7 +4,7 @@
     :style="{ backgroundImage: `url(${background})` }"
   >
    <header class="header">
-    <router-link to="/" class="logo-link">
+    <router-link to="/home" class="logo-link">
       <img :src='lg' alt='Logo' class='logo'/>
     </router-link>
       <span>Quest Network</span>
@@ -43,10 +43,10 @@
   <h2>Account</h2>
 
   <label>Username</label>
-  <input v-model="profile.username" disabled />
+  <input v-model="profile.username"/>
 
   <label>Email</label>
-  <input v-model="profile.email" disabled />
+  <input v-model="profile.email"/>
 
   <label>Description</label>
   <input v-model="profile.description" />

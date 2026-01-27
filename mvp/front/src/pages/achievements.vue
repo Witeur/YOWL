@@ -2,7 +2,7 @@
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
     <header class="header">
-      <router-link to="/" class="logo-link">
+      <router-link to="/home" class="logo-link">
         <img :src='lg' alt='Logo' class='logo'/>
       </router-link>
       <span>Quest Network</span>

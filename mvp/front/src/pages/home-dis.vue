@@ -7,13 +7,14 @@
       <div class="search-container">
         <input
           type="text"
-          placeholder="No girlfriend?"
+          placeholder="No girlfriend ?"
           class="search-bar"
         />
         <button class="search-button">🔍</button>
       </div>
 
       <!-- Groupe des boutons à droite -->
+<<<<<<< HEAD:mvp/front/src/pages/home.vue
       <div class="right-buttons">
         <button class="button-challenge" @click="$router.push('/achievements')">
           <img :src="assets.trophy" class="icon" />
@@ -33,6 +34,14 @@
         </button>
 
       </div>
+=======
+        <router-link to="/register" class="logo-link">
+        <span>Register</span>
+      </router-link>
+      <router-link to="/login" class="logo-link">
+        <span>Login</span>
+      </router-link>
+>>>>>>> fc511210f3a81abf357956ac31767d74b816b97a:mvp/front/src/pages/home-dis.vue
     </div>
 
     <div class="bottom-row">
@@ -51,15 +60,6 @@
             </span>
           </button>
         </div>
-        <div class="box-topic">
-          <div class="button-topic" @click="openPopup('topic')">
-            <span>
-              <img :src="assets.add" class="icon-new">
-              <h2 class="topic-text">Create a custom Topic</h2>
-            </span>
-          </div>
-        </div>
-
         <div class="box-history-feed"></div>
       </div>
       <div class="middle-space"></div>
@@ -73,13 +73,11 @@
     <div v-if="activePopup === 'notification'" class="popup-notifacation">
       <h3>Notifications</h3>
       <p>Aucune notification pour le moment.</p>
-      <button @click="closePopup">Fermer</button>
+      <button @click="closePopup"class="X">X</button>
     </div>
-    
 
     <!-- Popup Profil -->
     <div v-if="activePopup === 'profile'" class="popup-profil">
-      
       <div> 
         <div class="popup-avatar">
           <img :src="assets.profile" class="popup-avatar-img" alt="Avatar utilisateur" />
@@ -87,8 +85,8 @@
         <h2 class="popup-texte">Profil</h2>
       </div>
       <div> 
-      <p class="popup-texte texte-name-age">Name : Enzo</p>
-      <p class="popup-texte texte-name-age">Age : 18</p>
+      <p class="popup-texte-texte-name-age">Name : Enzo</p>
+      <p class="popup-texte-texte-name-age">Age : 8</p>
       </div>
       <div> 
         <p>Mood : good</p>
@@ -96,15 +94,15 @@
       <div>
         <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
       <div> </div>
-      
-    
-      
-      <button @click="closePopup">Fermer</button>
+      <button class="logout-button" @click="logout">
+  Se déconnecter
+</button>
+
+      <button @click="closePopup" class="X">X</button>
     </div>
 
   </div>
 </template>
-
 
 <script>
 import '../pages/styles/main.css'
@@ -128,10 +126,8 @@ export default {
     };
   },
 
-
   methods: {
-    // 🔥 AJOUT IMPORTANT
-    openPopup(type) {
+   openPopup(type) {
       this.activePopup = type;
     },
 
@@ -142,11 +138,61 @@ export default {
 };
 </script>
 
-
 <style>
+.logout-button{
+   background: none;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 22px;
+  cursor: pointer;
+  margin-left: 50px;
+  color: #E6E8F0;
+  border-radius:80px ;
+}
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
+.formulaire h4 {
+  color: #fff;
+  font-size: 14px;
+}
 
+.formulaire input,
+.formulaire textarea {
+  background: rgba(7, 13, 36, 0.616);
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  color: #fff;
+}
 
+.formulaire textarea {
+  min-height: 120px;
+  resize: none;
+}
+
+.formulaire ::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.X {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  color: #FFDE21;
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.popup-texte-texte-name-age{
+text-align: center;
+
+}
 .icon{
   height: 60%;
 }
@@ -421,30 +467,50 @@ font-size: 2.6rem;
 }
 
 .popup-notifacation {
-  position: fixed;
+    position: fixed;
   top: 220px;
   left: 91%;
   transform: translate(-50%, -50%);
-  background: white;
+  background: rgba(10, 16, 40, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 20px;
   border-radius: 12px;
+  color: white;
   min-width: 280px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   z-index: 11;
   animation: fadeIn 0.2s ease-out;
 }
+.popup-create {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 16, 40, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 24px;
+  border-radius: 14px;
+  color: white;
+  width: 360px;
+  max-width: 90vw;
+  z-index: 20; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
 
 .popup-profil{
   position: fixed;
   top: 290px;
   left: 91%;
-  transform: translate(-50%, -50%);
-  background: white;
+ transform: translate(-50%, -50%);
+  background: rgba(10, 16, 40, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 20px;
   border-radius: 12px;
+  color: white;
   min-width: 280px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  z-index: 11;
+  z-index: 1000;
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -463,13 +529,13 @@ font-size: 2.6rem;
 
 .popup-texte {
   display: flex;
-  justify-content: center; /* optionnel */
-  gap: 10px; /* espace entre les <p>, optionnel */
+  justify-content: center; 
+  gap: 10px;
   text-align: center;
 }
 
 .popup-texte p {
-  margin: 0; /* pour éviter les marges par défaut */
+  margin: 0; 
 }
 
 
@@ -487,6 +553,4 @@ font-size: 2.6rem;
     width: 100%;
   }
 }
-
-
 </style>

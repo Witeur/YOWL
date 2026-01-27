@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS user (
     id INT AUTO_INCREMENT,
     username VARCHAR(250) NOT NULL,
     password VARCHAR(250) NOT NULL,
-    email VARCHAR(250) NOT NULL UNIQUE,
+    email VARCHAR(250) NOT NULL,
     profile_description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     birth_date DATE,
@@ -51,7 +51,6 @@ CREATE TABLE IF NOT EXISTS mission (
     mission_id INT AUTO_INCREMENT,
     title VARCHAR(255) NOT NULL,
     description TEXT,
-    is_active BOOLEAN DEFAULT TRUE,
     PRIMARY KEY (mission_id)
 );
 
