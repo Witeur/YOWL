@@ -69,25 +69,24 @@
     <div v-if="activePopup" class="overlay" @click="closePopup"></div>
 
     <!-- Popup Notification -->
-    <div v-if="activePopup === 'notification'" class="popup">
+    <div v-if="activePopup === 'notification'" class="popup-notifacation">
       <h3>Notifications</h3>
       <p>Aucune notification pour le moment.</p>
       <button @click="closePopup">Fermer</button>
     </div>
 
     <!-- Popup Profil -->
-    <div v-if="activePopup === 'profile'" class="popup">
+    <div v-if="activePopup === 'profile'" class="popup-profil">
       
       <div> 
         <div class="popup-avatar">
           <img :src="assets.profile" class="popup-avatar-img" alt="Avatar utilisateur" />
         </div>
-        <h2>Profil</h2>
+        <h2 class="popup-texte">Profil</h2>
       </div>
-
       <div> 
-      <p>Nom : Enzo</p>
-      
+      <p class="popup-texte texte-name-age">Name : Enzo</p>
+      <p class="popup-texte texte-name-age">Age : 18</p>
       </div>
       <div> </div>
       <div> </div>
@@ -227,6 +226,7 @@ export default {
   flex: 1;
   background-color: rgba(10, 16, 40, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: transparent;
 }
 
 /* Styles pour la barre de recherche et le bouton */
@@ -409,9 +409,23 @@ export default {
   z-index: 10;
 }
 
-.popup {
+.popup-notifacation {
   position: fixed;
-  top: 23%;
+  top: 220px;
+  left: 91%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 280px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 11;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.popup-profil{
+  position: fixed;
+  top: 290px;
   left: 91%;
   transform: translate(-50%, -50%);
   background: white;
@@ -435,6 +449,18 @@ export default {
   border-radius: 50%;
   background-color: black;
 }
+
+.popup-texte {
+  display: flex;
+  justify-content: center; /* optionnel */
+  gap: 10px; /* espace entre les <p>, optionnel */
+  text-align: center;
+}
+
+.popup-texte p {
+  margin: 0; /* pour éviter les marges par défaut */
+}
+
 
 
 @keyframes fadeIn {
