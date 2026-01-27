@@ -1,4 +1,4 @@
-fgg<template>
+<template>
   <div class="page"
   :style="{ backgroundImage: `url(${background})` }">
     <header class="header">
@@ -31,7 +31,7 @@ fgg<template>
         required
       />
 
-      <button type="submit" :disabled="loading">
+      <button type="submit" class="button" :disabled="loading">
         {{ loading ? 'Logging in...' : 'Login' }}
       </button>
     </form>
@@ -55,7 +55,8 @@ export default {
       password: '',
       error: '',
       loading: false,
-      background: bg,lg
+      background: bg,
+      lg: lg
     }
   },
 
@@ -65,7 +66,7 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('https://api.example.com/login', {
+        const response = await fetch('http://localhost:4242/api/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -87,6 +88,8 @@ export default {
 
         
         alert('Login successful')
+        this.$router.push('/home');
+
 
       } catch (err) {
         this.error = 'Unable to connect to server'
@@ -145,6 +148,11 @@ export default {
   opacity: 0.85;
 }
 
+.button{
+  font-family:'Rajdhani';
+  font-size: 1.2rem
+}
+
 .page {
   min-height: 100vh;
   background-size: cover;
@@ -200,6 +208,8 @@ button:disabled {
 .error {
   color: red;
   margin-top: 10px;
+  font-family: 'Rajdhani';
+  font-size: 1.2rem;
 }
 
 .logo {

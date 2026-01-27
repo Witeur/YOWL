@@ -20,7 +20,7 @@
 
     <form @submit.prevent="handleRegister">
       <input
-        type="pseudonym"
+        type="text"
         placeholder="Your Pseudonym"
         v-model="pseudonym"
         required
@@ -47,7 +47,7 @@
         required
       />
 
-      <button type="submit" :disabled="loading">
+      <button type="submit" class="button" :disabled="loading">
         {{ loading ? 'Creating account...' : 'Register' }}
       </button>
     </form>
@@ -73,12 +73,13 @@ export default {
       confirmPassword: '',
       error: '',
       loading: false,
-      background: bg,lg
+      background: bg,
+      lg: lg
     }
   },
 
   methods: {
-    async handleRegister() {
+    async register() {
       this.error = ''
 
       if (this.password !== this.confirmPassword) {
@@ -89,12 +90,13 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('https://api.example.com/register', {
+        const response = await fetch('http://localhost:4242/api/register', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
+            pseudonym: this.pseudonym,
             email: this.email,
             password: this.password
           })
@@ -108,6 +110,7 @@ export default {
         }
 
         alert('Account created successfully')
+        this.$router.push('/login');
       } catch (err) {
         this.error = 'Unable to connect to server'
       } finally {
@@ -220,6 +223,13 @@ button:disabled {
 .error {
   color: red;
   margin-top: 10px;
+  font-family: 'Rajdhani';
+  font-size: 1.2rem;
+}
+
+.button{
+  font-family:'Rajdhani';
+  font-size: 1.2rem
 }
 
 .logo {
