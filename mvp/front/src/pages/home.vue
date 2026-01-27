@@ -194,6 +194,12 @@ export default {
   margin-left: auto;
   margin-right: auto;
 }
+.search-icon{
+height: 10px;
+width: 20px;
+position: center;
+font-size: 2.6rem;
+}
 
 
 .search-bar {
