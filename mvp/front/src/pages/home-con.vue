@@ -66,11 +66,11 @@
       <div class="right-box"></div>
       <div class="middle-space"></div>
     </div>
-    <div v-for="post in posts" :key="post.id">
+ <div v-for="post in posts" :key="post.id">
   <h2>{{ post.title }}</h2>
-  <h4>{{ post.subtitle }}</h4>
   <p>{{ post.content }}</p>
 </div>
+
 
         <!-- Overlay -->
     <div v-if="activePopup" class="overlay" @click="closePopup"></div>
@@ -97,11 +97,11 @@
 
     <div>
       <h4>Add a comment...</h4>
-      <textarea placeholder="Write something..."></textarea>
+      <textarea placeholder="Write something..."  maxlength="250"></textarea>
     </div>
     <div>
 <h4>add tag</h4>
-<textarea placeholder="Write something... #"></textarea>
+<textarea placeholder="Write something... #"maxlength="30"></textarea>
     </div>
      <button type="submit" class="submit-btn">
     >
@@ -118,14 +118,14 @@
         <h2 class="popup-texte">Profil</h2>
       </div>
       <div> 
-      <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 18</p>
+      <p class="popup-texte-texte-name-age">Name : </p>
+      <p class="popup-texte-texte-name-age">Age : </p>
       </div>
       <div> 
         <p>Mood : good</p>
       </div>
       <div>
-        <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
+        <p>Description :  </p> </div>
       <div> </div>
       <button class="logout-button" @click="logout">
   Se déconnecter
@@ -536,6 +536,7 @@ font-size: 2.6rem;
 
 .popup-profil{
   position: fixed;
+  margin-top: 25px;
   top: 290px;
   left: 91%;
  transform: translate(-50%, -50%);
