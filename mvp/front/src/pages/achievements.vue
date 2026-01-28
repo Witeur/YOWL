@@ -23,27 +23,27 @@
 </template>
 
 <script>
-import { achievements } from '../achievements/achievements'
+
 import { achievementsState } from '../achievements/achievementsState'
+import { computed } from 'vue'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
 
-    export default {
+export default {
   name: 'Achievements',
 
-    
-  data() {
+  setup() {
     return {
-      achievements,
-      unlocked: achievementsState.unlocked,
+ 
+      unlocked: computed(() => achievementsState.unlocked),
       background: bg,
-      lg : lg
+      lg
     }
   }
 }
 
-
+console.log("Débloqués :", achievementsState.unlocked)
 </script>
 
 <style scoped>

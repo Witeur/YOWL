@@ -4,14 +4,14 @@
       <img :src="assets.logo" alt="Mon image" class="my-image" />
       <span>Quest Network</span>
 
-      <div class="search-container">
-        <input
-          type="text"
-          placeholder="No girlfriend ?"
-          class="search-bar"
-        />
-        <button class="search-button">🔍</button>
-      </div>
+    <div class="search-container">
+      <input
+        type="text"
+        placeholder="No girlfriend ?"
+        class="search-bar"
+      />
+      <button class="search-button">🔍</button>
+    </div>
 
       <!-- Groupe des boutons à droite -->
       <div class="right-buttons">
@@ -66,6 +66,12 @@
       <div class="right-box"></div>
       <div class="middle-space"></div>
     </div>
+    <div v-for="post in posts" :key="post.id">
+  <h2>{{ post.title }}</h2>
+  <h4>{{ post.subtitle }}</h4>
+  <p>{{ post.content }}</p>
+</div>
+
         <!-- Overlay -->
     <div v-if="activePopup" class="overlay" @click="closePopup"></div>
 
@@ -84,7 +90,6 @@
       <h4>The title</h4>
       <input type="text" placeholder="between the title" />
     </div>
-
     <div>
       <h4>The second title</h4>
       <input type="text" placeholder="between the second title" />
@@ -94,6 +99,13 @@
       <h4>Add a comment...</h4>
       <textarea placeholder="Write something..."></textarea>
     </div>
+    <div>
+<h4>add tag</h4>
+<textarea placeholder="Write something... #"></textarea>
+    </div>
+     <button type="submit" class="submit-btn">
+    >
+  </button>
   </form>
    <button @click="closePopup" class="X">X</button>
 </div>
@@ -160,6 +172,16 @@ export default {
 </script>
 
 <style>
+.submit-btn {
+  position: absolute;
+  bottom: 80px;
+  right: 12px;
+  color: #FFDE21;
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 22px;
+  cursor: pointer;
+}
 .logout-button{
    background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);
@@ -303,14 +325,13 @@ text-align: center;
 
 /* Styles pour la barre de recherche et le bouton */
 .search-container {
-  display: flex;
-  align-items: center;
-  max-width: 25rem;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+  position: absolute;
+  left: 58%;
+  transform: translateX(-50%);
 }
+
 .search-icon{
+  
 height: 10px;
 width: 20px;
 position: center;
@@ -318,16 +339,7 @@ font-size: 2.6rem;
 }
 
 
-.search-bar {
-  flex: 1;
-  height: 1.9375rem;
-  border-radius: 50px 0 0 50px;
-  border: 0.0625rem solid #ccc;
-  border-right: none;
-  padding: 0 0.75rem;
-  outline: none;
-  font-size: 1rem;
-}
+
 
 .search-button {
   height: 2.0625rem;
@@ -503,6 +515,9 @@ font-size: 2.6rem;
   animation: fadeIn 0.2s ease-out;
 }
 .popup-create {
+  margin-left: 8%;
+  margin-right: 50%;
+  margin-top: 28px;
   position: fixed;
   top: 50%;
   left: 50%;
