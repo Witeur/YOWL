@@ -19,7 +19,7 @@ router.get("/display", display_achievement);
 router.post("/unlockachievement", midWare, unlock_achievement);
 router.post("/createpost", midWare, createpost);
 router.delete("/deletepost", midWare, deletepost);
-router.update("/editpost", midWare, editpost);
+router.put("/editpost", midWare, editpost);
 router.get("/getpost", getpost);
 router.get("/searchpost", searchpost);
 
