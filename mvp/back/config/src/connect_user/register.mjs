@@ -11,7 +11,7 @@ export async function register(req, res) {
 >>>>>>> 656521b (Fixed the router pathing)
         const connect = await dbconnect();
 
-        if (data.possword === "") {
+        if (data.password === "") {
             const result = { "sucess": false, "msg": "No password" };
             return res.status(400).json(result);
         }
