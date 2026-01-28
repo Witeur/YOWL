@@ -73,10 +73,16 @@ export default {
       this.loading = true
 
       try {
-        await loginUser(
-          this.email,
-          this.password
-        )
+        const response = await fetch('http://localhost:4242/config/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: this.email,
+            password: this.password
+          })
+        })
 
         alert('Account created successfully')
         this.$router.push('/home')
