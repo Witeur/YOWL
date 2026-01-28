@@ -15,44 +15,45 @@
         <span>Login</span>
       </router-link>
     </header>
+
     <div class="box">
-    <h2>The Sign - Up Form (Documentation)</h2>
+      <h2>The Sign - Up Form (Documentation)</h2>
 
-    <form @submit.prevent="handleRegister">
-      <input
-        type="text"
-        placeholder="Your Pseudonym"
-        v-model="pseudonym"
-        required
-      />
+      <form @submit.prevent="handleRegister">
+        <input
+          type="text"
+          placeholder="Your Pseudonym"
+          v-model="pseudonym"
+          required
+        />
 
-      <input
-        type="email"
-        placeholder="Your Email"
-        v-model="email"
-        required
-      />
+        <input
+          type="email"
+          placeholder="Your Email"
+          v-model="email"
+          required
+        />
 
-      <input
-        type="password"
-        placeholder="Your Secret Password"
-        v-model="password"
-        required
-      />
+        <input
+          type="password"
+          placeholder="Your Secret Password"
+          v-model="password"
+          required
+        />
 
-      <input
-        type="password"
-        placeholder="Confirm Your Secret Password"
-        v-model="confirmPassword"
-        required
-      />
+        <input
+          type="password"
+          placeholder="Confirm Your Secret Password"
+          v-model="confirmPassword"
+          required
+        />
 
-      <button type="submit" class="button" :disabled="loading">
-        {{ loading ? 'Creating account...' : 'Register' }}
-      </button>
-    </form>
+        <button type="submit" class="button" :disabled="loading">
+          {{ loading ? 'Creating account...' : 'Register' }}
+        </button>
+      </form>
 
-    <p v-if="error" class="error">{{ error }}</p>
+      <p v-if="error" class="error">{{ error }}</p>
     </div>
   </div>
 </template>
@@ -61,7 +62,7 @@
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
-import { registerUser } from '@/services/register.mjs'
+import { registerUser } from '../user/register.mjs'
 
 export default {
   name: 'Register',
@@ -91,6 +92,17 @@ export default {
       this.loading = true
 
       try {
+        // 🔥 Console log demandé
+        console.log("État complet du data() :", {
+          pseudonym: this.pseudonym,
+          email: this.email,
+          password: this.password,
+          confirmPassword: this.confirmPassword,
+          error: this.error,
+          loading: this.loading
+        })
+
+
         await registerUser(
           this.pseudonym,
           this.email,
@@ -110,9 +122,7 @@ export default {
 }
 </script>
 
-
 <style scoped>
-
 .header { 
   position: fixed;
   top: 0;
@@ -133,7 +143,8 @@ export default {
   font-family:"Orbitron";
   font-size: 2.0rem;
 
-  z-index: 1000; }
+  z-index: 1000;
+}
 
 .header span {
   color: #FFDE21;
@@ -172,9 +183,8 @@ h2 {
   opacity: 0.85;
 }
 
-
-.box{
-     width: 100%;
+.box {
+  width: 100%;
   max-width: 600px;
 
   background: white;
@@ -196,7 +206,6 @@ input {
   padding: 8px;
   font-family: 'Rajdhani';
   font-size: 1.2rem;
-
 }
 
 button {
@@ -205,7 +214,6 @@ button {
 }
 
 button:disabled {
-  width: 98%;
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -217,9 +225,9 @@ button:disabled {
   font-size: 1.2rem;
 }
 
-.button{
+.button {
   font-family:'Rajdhani';
-  font-size: 1.2rem
+  font-size: 1.2rem;
 }
 
 .logo {

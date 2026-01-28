@@ -35,7 +35,6 @@ export default {
 
   setup() {
     return {
-      achievements,
       unlocked: computed(() => achievementsState.unlocked),
       background: bg,
       lg
