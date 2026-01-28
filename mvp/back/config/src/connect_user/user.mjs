@@ -8,16 +8,17 @@ import { createpost } from "../post_user/create_post.mjs";
 import { deletepost } from "../post_user/delete_post.mjs";
 import { editpost } from "../post_user/edit_post.mjs";
 import { getpost } from "../post_user/get_post.mjs";
+import { midWare } from "../authent/midWare.mjs";
 
 export const router = express.Router();
 
 router.post("/login", login);
-router.post("/register", register);
+router.post("/register",  register);
 router.get("/display", display_achievement);
-router.post("/unlockachievement", unlock_achievement);
-router.post("/createpost", createpost);
-router.delete("/deletepost", deletepost);
-router.update("/editpost", editpost);
+router.post("/unlockachievement", midWare, unlock_achievement);
+router.post("/createpost", midWare, createpost);
+router.delete("/deletepost", midWare, deletepost);
+router.update("/editpost", midWare, editpost);
 router.get("/getpost", getpost);
 
 export default router;
