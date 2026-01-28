@@ -1,11 +1,12 @@
-import { token } from "./token.mjs";
+import { userToken } from "./token.mjs";
 import { dbconnect } from "./connect.mjs";
 import { hashpassword } from "./hashpassword.mjs";
-import { verify } from "jsonwebtoken";
 
 export async function register(req, res) {
     try {
-        const data = req.body();
+        const data = req.body;
+        console.log(data);
+        
         const connect = await dbconnect();
 
         if (data.possword === "") {
@@ -16,22 +17,22 @@ export async function register(req, res) {
         const query1 = "SELECT COUNT(email) AS countEmail FROM user WHERE email= ?";
         const email = [data.email];
         const [count] = await connect.execute(query1, email);
-        const nb = count[0].email
+        const nb = count[0].countEmail;
 
         if (nb > 0) {
             result = { "success": false, "mesg": "This user is already register" };
             return res.status(400).json(result);
         } else {
-            const query2 = "INSERT INTO user (email, username, password) Values (?, ?, ?)";
+            const query2 = "INSERT INTO user (email, password, username) Values (?, ?, ?)";
             const hash = await hashpassword(data.password);
-            const elem = [data.email, hash, data.username];
-            await connect.execute(query2, elem);
+            const elem = [data.email, hash, data.pseudonym];
+           const [wait] =  await connect.execute(query2, elem);
+           const id = wait.insertId;
+           
 
-            const selectId = "SELECT id FROM user WHERE email = ?"
-            const [exec] = await connect.execute(selectId, email);
-
-            const token = token(exec[0].id);
-            const resultJSON = [{ "succes": true, ...exec[0], "token": token }];
+            const token = userToken(id);
+            console.log(token);
+            const resultJSON = [{ "succes": true, id: id, "token": token }];
             return res.status(200).json(resultJSON);
         }
     } catch (error) {
