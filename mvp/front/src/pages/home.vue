@@ -15,7 +15,7 @@
 
       <!-- Groupe des boutons à droite -->
       <div class="right-buttons">
-        <button class="button-challenge" @click="$router.push('/achivement')">
+        <button class="button-challenge" @click="$router.push('/achievements')">
           <img :src="assets.trophy" class="icon" />
         </button>
 

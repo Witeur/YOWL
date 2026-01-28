@@ -1,9 +1,7 @@
-import express from 'express'
+
 import { dbconnect } from './connect.mjs'
 
-const router = express.Router()
-
-router.get('/getpost', async (req, res) => {
+export async function getpost (req, res) {
   try {
     const db = await dbconnect();
 
@@ -16,6 +14,5 @@ router.get('/getpost', async (req, res) => {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
   }
-});
+};
 
-export default router

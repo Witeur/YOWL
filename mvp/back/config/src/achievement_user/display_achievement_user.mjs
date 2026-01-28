@@ -1,10 +1,9 @@
-import express from 'express'
-import jwt from 'jsonwebtoken'
+
 import { dbconnect } from './connect.mjs'
 
-const router = express.Router()
 
-router.get('/display', async (req, res) => {
+
+export async function display_achievement (req, res) {
   try {
     const db = await dbconnect();
 
@@ -17,6 +16,4 @@ router.get('/display', async (req, res) => {
     console.error(err);
     res.status(500).json({ error: 'Database error' });
   }
-});
-
-export default router
+};
