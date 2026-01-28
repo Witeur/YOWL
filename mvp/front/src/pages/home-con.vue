@@ -119,7 +119,7 @@
       </div>
       <div> 
       <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 8</p>
+      <p class="popup-texte-texte-name-age">Age : 18</p>
       </div>
       <div> 
         <p>Mood : good</p>
