@@ -61,7 +61,7 @@
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
-import { register} from '../connect_user/register.mjs'
+import { registerUser } from '../user/register.mjs'
 
 export default {
   name: 'Register',
