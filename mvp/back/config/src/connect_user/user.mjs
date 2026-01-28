@@ -1,7 +1,7 @@
 import express from "express";
 
-import { login } from "./connect_user.login.mjs";
-import { register } from "./connect_db.register.mjs";
+import { login } from "./login.mjs";
+import { register } from "./register.mjs";
 import { display_achievement } from "../achievement_user/display_achievement_user.mjs";
 import { unlock_achievement } from "../achievement_user/unlock_achievement_user.mjs";
 import { createpost } from "../post_user/create_post.mjs";

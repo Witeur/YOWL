@@ -5,7 +5,7 @@ import { verify } from "jsonwebtoken";
 
 export async function register(req, res) {
     try {
-        const data = req.body();
+        const data = req.body;
         const connect = await dbconnect();
 
         if (data.possword === "") {

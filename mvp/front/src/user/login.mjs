@@ -1,5 +1,5 @@
 export async function loginUser(email, password) {
-  const response = await fetch("http://localhost:4242/api/login", {
+  const response = await fetch("http://localhost:4242/api/config/login", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

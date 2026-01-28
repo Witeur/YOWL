@@ -1,5 +1,5 @@
 import { dbconnect } from "./connect.mjs";
-import { token, token } from "./token.mjs";
+import { token } from "./token.mjs";
 import bcrypt from "bcrypt";
 
 export async function loginUser(res, req) {
