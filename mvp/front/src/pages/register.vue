@@ -61,6 +61,7 @@
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
+import { registerUser } from '@/services/register.mjs'
 
 export default {
   name: 'Register',
@@ -79,7 +80,7 @@ export default {
   },
 
   methods: {
-    async register() {
+    async handleRegister() {
       this.error = ''
 
       if (this.password !== this.confirmPassword) {
@@ -90,29 +91,17 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('http://localhost:4242/api/register', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            pseudonym: this.pseudonym,
-            email: this.email,
-            password: this.password
-          })
-        })
-
-        const data = await response.json()
-
-        if (!response.ok) {
-          this.error = data.message || 'Registration failed'
-          return
-        }
+        await registerUser(
+          this.pseudonym,
+          this.email,
+          this.password
+        )
 
         alert('Account created successfully')
-        this.$router.push('/login');
+        this.$router.push('/login')
+
       } catch (err) {
-        this.error = 'Unable to connect to server'
+        this.error = err.message
       } finally {
         this.loading = false
       }
@@ -120,6 +109,7 @@ export default {
   }
 }
 </script>
+
 
 <style scoped>
 

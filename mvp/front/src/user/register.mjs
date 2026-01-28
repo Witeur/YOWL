@@ -1,25 +1,21 @@
-import axios from 'axios';
-
-export default {
-  data() {
-    return {
-      email: '',
-      username: '',
-      password: '',
-    };
-  },
-  methods: {
-    async handleRegister() {
-      try {
-        const response = await axios.post('http://localhost:3000/register', {
-          email: this.email,
-          username: this.username,
-          password: this.password,
-        });
-        console.log('Réponse du serveur :', response.data);
-      } catch (error) {
-        console.error('Erreur lors de l\'inscription :', error.response?.data || error.message);
-      }
+export async function registerUser(pseudonym, email, password) {
+  const response = await fetch("http://localhost:4242/api/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
-  },
-};
+    body: JSON.stringify({
+      pseudonym,
+      email,
+      password
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Registration failed");
+  }
+
+  return data;
+}
