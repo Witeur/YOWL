@@ -8,7 +8,7 @@ export async function register(req, res) {
         const data = req.body;
         const connect = await dbconnect();
 
-        if (data.possword === "") {
+        if (data.password === "") {
             const result = { "sucess": false, "msg": "No password" };
             return res.status(400).json(result);
         }
