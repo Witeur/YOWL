@@ -96,7 +96,7 @@ mounted() {
 methods:{
     async fetchAccount() {
       try {
-        const res = await fetch('http://localhost:4242/api/account', {
+        const res = await fetch('http://localhost:4242/config/account', {
           credentials: 'include'
         })
         const data = await res.json()
