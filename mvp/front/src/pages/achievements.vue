@@ -23,7 +23,7 @@
 </template>
 
 <script>
-import { achievements } from '../achievements/achivements'
+
 import { achievementsState } from '../achievements/achievementsState'
 import { computed } from 'vue'
 import '../pages/styles/main.css'
