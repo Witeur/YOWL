@@ -14,14 +14,12 @@
       </div>
 
       <!-- Groupe des boutons à droite -->
-        <div class="right-buttons">
-          <router-link to="/register" class="logo-link">
+        <router-link to="/register" class="logo-link">
         <span>Register</span>
       </router-link>
       <router-link to="/login" class="logo-link">
         <span>Login</span>
       </router-link>
-        </div>
     </div>
 
     <div class="bottom-row">
@@ -120,7 +118,6 @@ export default {
 
 <style>
 .logout-button{
-  left:80%;
    background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);
   font-size: 22px;
