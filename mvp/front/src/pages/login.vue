@@ -66,7 +66,7 @@ export default {
       this.loading = true
 
       try {
-        const response = await fetch('http://localhost:4242/api/login', {
+        const response = await fetch('http://localhost:4242/config/login', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

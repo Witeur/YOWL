@@ -8,7 +8,7 @@ export async function display_achievement (req, res) {
     const db = await dbconnect();
 
     const [missions] = await db.query(
-      'SELECT mission_id, title, description, reward_point FROM mission'
+      'SELECT mission_id, title, description FROM mission'
     );
 
     res.status(200).json(missions);
