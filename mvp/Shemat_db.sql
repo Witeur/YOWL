@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS user (
     email VARCHAR(250) NOT NULL,
     profile_description TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    birth_date DATE,
     PRIMARY KEY (id)
 );
 
