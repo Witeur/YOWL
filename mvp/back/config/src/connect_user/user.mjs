@@ -8,6 +8,7 @@ import { createpost } from "../post_user/create_post.mjs";
 import { deletepost } from "../post_user/delete_post.mjs";
 import { editpost } from "../post_user/edit_post.mjs";
 import { getpost } from "../post_user/get_post.mjs";
+import { searchpost } from "../post_user/search_post.mjs";
 import { midWare } from "../authent/midWare.mjs";
 
 export const router = express.Router();
@@ -20,5 +21,6 @@ router.post("/createpost", midWare, createpost);
 router.delete("/deletepost", midWare, deletepost);
 router.update("/editpost", midWare, editpost);
 router.get("/getpost", getpost);
+router.get("/searchpost", searchpost);
 
 export default router;
