@@ -1,5 +1,5 @@
 import { dbconnect } from "./connect.mjs";
-import { token, token } from "./token.mjs";
+import { userToken } from "./token.mjs";
 import bcrypt from "bcrypt";
 
 export async function loginUser(res, req) {
@@ -21,7 +21,7 @@ export async function loginUser(res, req) {
             if (passCompare) {
                 const querySQL3 = "SELECT id FROM user WHERE email= ?";
                 const result2 = await connect.execute(querySQL3, email);
-                const tok = token(result2[0].id);
+                const tok = userToken(result2[0].id);
                 const resultJSON = { "token": tok, ...result2[0], "success": true };
                 return res.status(200).json(resultJSON);
             } else {

@@ -1,10 +1,7 @@
 import jwt from "jsonwebtoken";
 
-export function token(id) {
+export function userToken(id) {
     const secret = process.env.SECRET;
-    console.log(secret);
     const tok = jwt.sign({user_id: id}, secret);
-    console.log(tok);
+    return tok;
 }
-
-token(2);
