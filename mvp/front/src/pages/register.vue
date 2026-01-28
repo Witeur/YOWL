@@ -98,7 +98,7 @@ export default {
         )
 
         alert('Account created successfully')
-        this.$router.push('/login')
+        this.$router.push('/home')
 
       } catch (err) {
         this.error = err.message
