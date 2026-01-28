@@ -35,11 +35,6 @@ export default {
 
   setup() {
     return {
-<<<<<<< HEAD
-      achievements,
-=======
- 
->>>>>>> axel
       unlocked: computed(() => achievementsState.unlocked),
       background: bg,
       lg
