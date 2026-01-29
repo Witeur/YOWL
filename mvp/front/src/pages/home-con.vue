@@ -166,7 +166,7 @@ export default {
   font-size: 22px;
   cursor: pointer;
   margin-left: 50px;
-  color: #E6E8F0;
+  color: #c71535;
   border-radius:80px ;
 }
 .formulaire {
