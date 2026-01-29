@@ -65,11 +65,6 @@ export default {
     async handleLogin() {
       this.error = ''
 
-      if (this.password !== this.confirmPassword) {
-        this.error = 'Passwords are not the same'
-        return
-      }
-
       this.loading = true
 
       try {
