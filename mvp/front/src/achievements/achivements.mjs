@@ -1,4 +1,4 @@
-async function fetchMissions() {
+export async function fetchMissions() {
   try {
     const response = await fetch('http://localhost:4242/config/display');
     if (!response.ok) {

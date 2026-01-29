@@ -1,5 +1,5 @@
 
-import { dbconnect } from './connect.mjs'
+import { dbconnect } from '../connect_user/connect.mjs'
 
 export async function display_achievement (req, res) {
   try {

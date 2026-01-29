@@ -2,7 +2,7 @@ import express from "express";
 
 import { loginUser } from "./login.mjs";
 import { register } from "./register.mjs";
-// import { display_achievement } from "../achievement_user/display_achievement_user.mjs";
+import { display_achievement } from "../achievement_user/display_achievement_user.mjs";
 // import { unlock_achievement } from "../achievement_user/unlock_achievement_user.mjs";
 // import { createpost } from "../post_user/create_post.mjs";
 // import { deletepost } from "../post_user/delete_post.mjs";
@@ -16,7 +16,7 @@ export const router = express.Router();
 
 router.post("/login", loginUser);
 router.post("/register",  register);
-// router.get("/display", display_achievement);
+router.get("/display", display_achievement);
 // router.post("/unlockachievement", midWare, unlock_achievement);
 // router.post("/createpost", midWare, createpost);
 // router.delete("/deletepost", midWare, deletepost);
