@@ -1,5 +1,6 @@
 export async function registerUser(pseudonym, email, password) {
-  const response = await fetch("http://localhost:4242/api/config/register", {
+  console.log(pseudonym, email, password);
+  const response = await fetch("http://localhost:4242/config/register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -11,15 +12,9 @@ export async function registerUser(pseudonym, email, password) {
     })
   });
 
-  const text = await response.text();
+  const text = await response.json();
+  console.log(text);
   let data;
-
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch (error) { 
-    console.error("REGISTER ERROR: Server response is not JSON:", text);
-    throw new Error("Invalid JSON returned by server");
-  }
 
   if (!response.ok) {
     throw new Error(data.message || "Registration failed");

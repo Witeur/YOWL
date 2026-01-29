@@ -18,20 +18,10 @@ export async function test() {
         username:"cata",
     }
 
-
-    const query2 = "INSERT INTO user (email, username, password) Values (?, ?, ?)";
+    const query2 = "INSERT INTO user (email, password, username) Values (?, ?, ?)";
     const hash = await hashpassword(data.password);
     const elem = [data.email, hash, data.username];
     await connection.execute(query2, elem);
-
-    const selectId = "SELECT id FROM user WHERE email = ?"
-    const [exec] = await connection.execute(selectId, [data.email]);
-
-     const tok = token(exec[0].id);
-     console.log(tok);
-    // const resultJSON = [{ "succes": true, ...exec[0], "token": tok }];
-    // console.log(resultJSON);
-
 }
 
 test();

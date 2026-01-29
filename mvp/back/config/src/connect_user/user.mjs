@@ -1,6 +1,6 @@
 import express from "express";
 
-import { login } from "./login.mjs";
+import { loginUser } from "./login.mjs";
 import { register } from "./register.mjs";
 import { display_achievement } from "../achievement_user/display_achievement_user.mjs";
 import { unlock_achievement } from "../achievement_user/unlock_achievement_user.mjs";
@@ -14,7 +14,7 @@ import { midWare } from "../authent/midWare.mjs";
 
 export const router = express.Router();
 
-router.post("/login", login);
+router.post("/login", loginUser);
 router.post("/register",  register);
 router.get("/display", display_achievement);
 router.post("/unlockachievement", midWare, unlock_achievement);
