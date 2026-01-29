@@ -23,9 +23,9 @@
 </template>
 
 <script>
-
+//import { fetchMissions } from '../achievements/achivements.mjs'
 import { achievementsState } from '../achievements/achievementsState'
-import { computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
@@ -34,7 +34,15 @@ export default {
   name: 'Achievements',
 
   setup() {
+    const achievements = ref([])
+
+    onMounted(async () => {
+      const data = await fetchMissions()
+      achievements.value = data
+    })
+
     return {
+      achievements,
       unlocked: computed(() => achievementsState.unlocked),
       background: bg,
       lg
