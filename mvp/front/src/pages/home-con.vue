@@ -92,7 +92,7 @@
 
     <div>
       <h4>Add a comment...</h4>
-      <textarea placeholder="Write something..."></textarea>
+      <textarea placeholder="Write something..."  maxlength="250"></textarea>
     </div>
   </form>
    <button @click="closePopup" class="X">X</button>
@@ -115,9 +115,7 @@
       <div>
         <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
       <div> </div>
-      <button class="logout-button" @click="logout">
-  Se déconnecter
-</button>
+      <button class="logout-button" @click="logout">Logout</button>
 
       <button @click="closePopup" class="X">X</button>
     </div>
@@ -175,9 +173,11 @@ export default {
   font-size: 22px;
   cursor: pointer;
   margin-left: 50px;
-  color: #E6E8F0;
+  color: #c71535;
   border-radius:80px ;
 }
+
+
 .formulaire {
   display: flex;
   flex-direction: column;
@@ -528,20 +528,24 @@ font-size: 2.6rem;
 }
 
 
-.popup-profil{
+.popup-profil {
   position: fixed;
   top: 290px;
   left: 91%;
- transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+
+  width: 280px;
+  min-height: 220px;      /* 👈 petit mais suffisant */
+  padding: 16px 16px 56px; /* 👈 espace pour le bouton */
+
   background: rgba(10, 16, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: white;
-  min-width: 280px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
+
+  position: relative;
 }
 
 .popup-avatar {
