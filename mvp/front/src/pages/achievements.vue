@@ -23,7 +23,7 @@
 </template>
 
 <script>
-//import { fetchMissions } from '../achievements/achivements'
+//import { fetchMissions } from '../achievements/achivements.mjs'
 import { achievementsState } from '../achievements/achievementsState'
 import { ref, computed, onMounted } from 'vue'
 import '../pages/styles/main.css'
