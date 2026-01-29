@@ -33,6 +33,7 @@ export async function loginUser(req, res) {
 
 
     } catch (error) {
+        console.error("Register error:", error)
         const resultJSON = { "success": false, "msg": "error" };
         return res.status(500).json(resultJSON);
     }

@@ -12,9 +12,8 @@ export async function registerUser(pseudonym, email, password) {
     })
   });
 
-  const text = await response.json();
-  console.log(text)
-  let data;
+  const data = await response.json();
+  console.log(data)
 
   if (!response.ok) {
     throw new Error(data.msg || data.message || "Registration failed");
