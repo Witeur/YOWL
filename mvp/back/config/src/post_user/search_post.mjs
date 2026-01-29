@@ -1,4 +1,4 @@
-import { dbconnect } from './connect.mjs'
+import { dbconnect } from '../connect_user/connect.mjs'
 
 export async function searchpost (req, res) {
   try {

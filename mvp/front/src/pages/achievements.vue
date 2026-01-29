@@ -12,18 +12,19 @@
     <div class="box">
     <div
   v-for="achievement in achievements"
-  :key="achievement.id"
+  :key="achievement.mission_id"
   class="achievement-box"
-  :class="{ locked: !unlocked.includes(achievement.id) }"
+  :class="{ locked: !unlocked.includes(achievement.mission_id) }"
 >
-  {{ achievement.title }}
+ <strong>{{ achievement.title }}</strong>
+  <span>{{ achievement.description }}</span>
 </div>
   </div>
     </div>
 </template>
 
 <script>
-//import { fetchMissions } from '../achievements/achivements.mjs'
+import { fetchMissions } from '../achievements/achivements.mjs'
 import { achievementsState } from '../achievements/achievementsState'
 import { ref, computed, onMounted } from 'vue'
 import '../pages/styles/main.css'
@@ -180,28 +181,28 @@ button:disabled {
     margin: 5px 0;
   }
 
-  .logo {
-    width: 70px;
-    height: 70px;
-  }
+.achievement-box {
+  margin-left: 40px;
+  width: 80vw;
+  background-color: #ffde21;
 
-  .box {
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-top: 90px;
-  }
+  display: flex;
+  flex-direction: column;   
+  align-items: flex-start;
+  justify-content: center;
 
-  .achievement-box {
-    width: 95%;
-    font-size: 1rem;
-    height: 2.8rem;
-    padding-left: 15px;
-  }
+  font-family: "Rajdhani";
+  font-size: 1.2rem;
+  font-weight: 600;
 
-  input, button {
-    width: 95%;
-    font-size: 1rem;
-  }
+  padding: 10px 20px;       
+  gap: 4px;                 
+}
+
+
+.achievement-box.locked {
+  background-color: #999;
+  opacity: 0.5;
 }
 
 @media (max-width: 480px) {

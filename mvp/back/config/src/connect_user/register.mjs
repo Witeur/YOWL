@@ -8,7 +8,7 @@ export async function register(req, res) {
         
         const connect = await dbconnect();
 
-        if (data.possword === "") {
+        if (data.password === "") {
             const result = { "sucess": false, "msg": "No password" };
             return res.status(400).json(result);
         }
@@ -19,7 +19,7 @@ export async function register(req, res) {
         const nb = count[0].countEmail;
 
         if (nb > 0) {
-            result = { "success": false, "mesg": "This user is already register" };
+            const result = { "success": false, "mesg": "This user is already register" };
             return res.status(400).json(result);
         } else {
             const query2 = "INSERT INTO user (email, password, username) Values (?, ?, ?)";
