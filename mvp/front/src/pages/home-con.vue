@@ -121,7 +121,7 @@
       <p class="popup-texte-texte-name-age">mail : </p>
      </div>
       <div> </div>
-      <button class="logout-button" @click="logout">Log out</button>
+      <button class="logout-button" @click="logout">Logout</button>
 
       <button @click="closePopup" class="X">X</button>
     </div>
@@ -174,15 +174,23 @@ export default {
   font-size: 22px;
   cursor: pointer;
 }
-.logout-button{
-   background: none;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  font-size: 22px;
-  cursor: pointer;
-  margin-left: 80px;
+.logout-button {
+  position: absolute;
+  bottom: 12px;
+
+  left: 50%;
+  transform: translateX(-170%); 
+
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.25);
   color: #E6E8F0;
-  border-radius:80px;
+  font-size: 18px;
+  padding: 6px 18px;
+  border-radius: 40px;
+  cursor: pointer;
 }
+
+
 .formulaire {
   display: flex;
   flex-direction: column;
@@ -526,20 +534,24 @@ font-size: 2.6rem;
 }
 
 
-.popup-profil{
+.popup-profil {
   position: fixed;
   top: 290px;
   left: 91%;
- transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+
+  width: 280px;
+  min-height: 220px;      /* 👈 petit mais suffisant */
+  padding: 16px 16px 56px; /* 👈 espace pour le bouton */
+
   background: rgba(10, 16, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: white;
-  min-width: 280px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
+
+  position: relative;
 }
 
 .popup-avatar {
