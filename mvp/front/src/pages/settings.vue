@@ -9,6 +9,7 @@
     </router-link>
       <span>Quest Network</span>
       <h1>Settings</h1>
+      
     </header>
    <div class="box">
   <aside class="settings-sidebar">
