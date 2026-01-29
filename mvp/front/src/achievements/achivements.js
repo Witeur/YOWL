@@ -11,6 +11,3 @@ async function fetchMissions() {
     console.error('Erreur :', error);
   }
 }
-
-// Appel de la 
-fetchMissions();
