@@ -1,7 +1,29 @@
-import express from 'express'
-import jwt from 'jsonwebtoken'
+
 import { dbconnect } from './connect.mjs'
 
-const router = express.Router()
+export async function unlock_achievement(req, res){
+  try {
+    const {mission_id} = req.body
+    const user_id = req.user.user_id 
+    if (!mission_id) {
+      return res.status(400).json({ error: 'Mission ID is required' })
+    }
+
+    const db = await dbconnect()
+
+    const [result] = await db.query(
+      'INSERT IGNORE INTO user_mission (user_id, mission_id) VALUES (?, ?)',
+      [user_id, mission_id]
+    )
+
+    res.status(200).json({ success: true , unlocked: result.affectedRows === 1})
+  } catch (err) {
+    console.error(err)
+    res.status(500).json({ error: 'Database error' })
+  }
+}
+
+
+
 
 

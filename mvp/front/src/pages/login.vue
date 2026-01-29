@@ -45,6 +45,7 @@
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
+import { loginUser } from "../user/login.mjs"
 
 export default {
   name: 'Login',
@@ -63,42 +64,32 @@ export default {
   methods: {
     async handleLogin() {
       this.error = ''
+
+      if (this.password !== this.confirmPassword) {
+        this.error = 'Passwords are not the same'
+        return
+      }
+
       this.loading = true
 
       try {
-        const response = await fetch('http://localhost:4242/api/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            email: this.email,
-            password: this.password
-          })
-        })
+        await loginUser(
+          this.email,
+          this.password
+        )
 
-        const data = await response.json()
-
-        if (!response.ok) {
-          this.error = data.message || 'Login failed'
-          return
-        }
-
-        localStorage.setItem('token', data.token)
-
-        
-        alert('Login successful')
-        this.$router.push('/home');
-
+        alert('Account created successfully')
+        this.$router.push('/home')
 
       } catch (err) {
-        this.error = 'Unable to connect to server'
+        this.error = err.message
       } finally {
         this.loading = false
       }
     }
   }
 }
+      
 </script>
 
 <style scoped>

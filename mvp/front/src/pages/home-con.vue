@@ -4,14 +4,14 @@
       <img :src="assets.logo" alt="Mon image" class="my-image" />
       <span>Quest Network</span>
 
-    <div class="search-container">
-      <input
-        type="text"
-        placeholder="No girlfriend ?"
-        class="search-bar"
-      />
-      <button class="search-button">🔍</button>
-    </div>
+      <div class="search-container">
+        <input
+          type="text"
+          placeholder="No girlfriend ?"
+          class="search-bar"
+        />
+        <button class="search-button">🔍</button>
+      </div>
 
       <!-- Groupe des boutons à droite -->
       <div class="right-buttons">
@@ -66,12 +66,6 @@
       <div class="right-box"></div>
       <div class="middle-space"></div>
     </div>
- <div v-for="post in posts" :key="post.id">
-  <h2>{{ post.title }}</h2>
-  <p>{{ post.content }}</p>
-</div>
-
-
         <!-- Overlay -->
     <div v-if="activePopup" class="overlay" @click="closePopup"></div>
 
@@ -90,6 +84,7 @@
       <h4>The title</h4>
       <input type="text" placeholder="between the title" />
     </div>
+
     <div>
       <h4>The second title</h4>
       <input type="text" placeholder="between the second title" />
@@ -99,13 +94,6 @@
       <h4>Add a comment...</h4>
       <textarea placeholder="Write something..."  maxlength="250"></textarea>
     </div>
-    <div>
-<h4>add tag</h4>
-<textarea placeholder="Write something... #"maxlength="30"></textarea>
-    </div>
-     <button type="submit" class="submit-btn">
-    >
-  </button>
   </form>
    <button @click="closePopup" class="X">X</button>
 </div>
@@ -118,8 +106,14 @@
         <h2 class="popup-texte">Profil</h2>
       </div>
       <div> 
-      <p class="popup-texte-texte-name-age">mail : </p>
-     </div>
+      <p class="popup-texte-texte-name-age">Name : Enzo</p>
+      <p class="popup-texte-texte-name-age">Age : 8</p>
+      </div>
+      <div> 
+        <p>Mood : good</p>
+      </div>
+      <div>
+        <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
       <div> </div>
       <button class="logout-button" @click="logout">Logout</button>
 
@@ -147,47 +141,40 @@ export default {
   data() {
     return {
       assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
-    activePopup: null
+      activePopup: null
     };
   },
 
   methods: {
-   openPopup(type) {
+    openPopup(type) {
       this.activePopup = type;
     },
 
     closePopup() {
       this.activePopup = null;
+    },
+
+    logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+
+      this.activePopup = null;
+
+      this.$router.push("/login");
     }
   }
 };
 </script>
 
 <style>
-.submit-btn {
-  position: absolute;
-  bottom: 80px;
-  right: 12px;
-  color: #FFDE21;
-  background: none;
+.logout-button{
+   background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);
   font-size: 22px;
   cursor: pointer;
-}
-.logout-button {
-  position: absolute;
-  bottom: 12px;
-
-  left: 50%;
-  transform: translateX(-170%); 
-
-  background: none;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  color: #E6E8F0;
-  font-size: 18px;
-  padding: 6px 18px;
-  border-radius: 40px;
-  cursor: pointer;
+  margin-left: 50px;
+  color: #c71535;
+  border-radius:80px ;
 }
 
 
@@ -325,13 +312,14 @@ text-align: center;
 
 /* Styles pour la barre de recherche et le bouton */
 .search-container {
-  position: absolute;
-  left: 58%;
-  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  max-width: 25rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
-
 .search-icon{
-  
 height: 10px;
 width: 20px;
 position: center;
@@ -339,7 +327,16 @@ font-size: 2.6rem;
 }
 
 
-
+.search-bar {
+  flex: 1;
+  height: 1.9375rem;
+  border-radius: 50px 0 0 50px;
+  border: 0.0625rem solid #ccc;
+  border-right: none;
+  padding: 0 0.75rem;
+  outline: none;
+  font-size: 1rem;
+}
 
 .search-button {
   height: 2.0625rem;
@@ -515,9 +512,6 @@ font-size: 2.6rem;
   animation: fadeIn 0.2s ease-out;
 }
 .popup-create {
-  margin-left: 8%;
-  margin-right: 50%;
-  margin-top: 28px;
   position: fixed;
   top: 50%;
   left: 50%;
