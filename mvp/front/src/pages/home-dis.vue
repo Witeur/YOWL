@@ -64,7 +64,7 @@
       </div>
       <div> 
       <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 8</p>
+      <p class="popup-texte-texte-name-age">Age : 18</p>
       </div>
       <div> 
         <p>Mood : good</p>
@@ -274,7 +274,6 @@ position: center;
 font-size: 2.6rem;
 }
 
-
 .search-bar {
   flex: 1;
   height: 1.9375rem;
@@ -306,7 +305,6 @@ font-size: 2.6rem;
   align-items: center;
   gap: 12px;
 }
-
 .right-buttons button {
   width: 2.5rem;
   height: 2.5rem;
@@ -317,15 +315,6 @@ font-size: 2.6rem;
   align-items: center;
   justify-content: center;
 }
-
-.button-profile,
-.button-settings,
-.button-notification,
-.button-challenge {
-  background-color: transparent;
-  cursor: pointer;
-}
-
 .icon {
   height: 60%;
 }
@@ -337,24 +326,6 @@ font-size: 2.6rem;
   background-color: rgba(10, 16, 40, 0.75);
   border-block-end: 1px solid rgba(255, 255, 255, 0.15);
 }
-
-.box-topic {
-  margin-top: 0;
-  width: 100%;
-  height: 10%;
-  background-color: rgba(10, 16, 40, 0.75);
-  border-block-end: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.box-history-feed {
-  margin-top: 0;
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  background-color: rgba(10, 16, 40, 0.75);
-  border-block-end: 1px solid rgba(255, 255, 255, 0.15);
-}
-
 .button-new {
   margin-top: 0;
   width: 100%;
@@ -387,34 +358,14 @@ font-size: 2.6rem;
   justify-content: center; 
   gap: 10px;
 }
-
-.button-topic {
-  margin-top: 0;
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  background-color: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  cursor: pointer;
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  gap: 10px;
-}
-
 .button-new span {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-
 .icon-new {
   height: 40px;
 }
-
 .new-popular-text {
   margin: 0;
   font-size: 1.4rem;
@@ -425,98 +376,12 @@ font-size: 2.6rem;
   align-items: center;
   gap: 10px;
 }
-
-.button-topic span{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.topic-text {
-  margin: 0;
-  font-size: 1rem;
-  color: white;
-}
-
 .overlay {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.4);
   z-index: 10;
 }
-
-.popup-notifacation {
-    position: fixed;
-  top: 220px;
-  left: 91%;
-  transform: translate(-50%, -50%);
-  background: rgba(10, 16, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 20px;
-  border-radius: 12px;
-  color: white;
-  min-width: 280px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  z-index: 11;
-  animation: fadeIn 0.2s ease-out;
-}
-.popup-create {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(10, 16, 40, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 24px;
-  border-radius: 14px;
-  color: white;
-  width: 360px;
-  max-width: 90vw;
-  z-index: 20; 
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-}
-
-
-.popup-profil{
-  position: fixed;
-  top: 290px;
-  left: 91%;
- transform: translate(-50%, -50%);
-  background: rgba(10, 16, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 20px;
-  border-radius: 12px;
-  color: white;
-  min-width: 280px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.popup-avatar {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.popup-avatar-img {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background-color: black;
-}
-
-.popup-texte {
-  display: flex;
-  justify-content: center; 
-  gap: 10px;
-  text-align: center;
-}
-
-.popup-texte p {
-  margin: 0; 
-}
-
-
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translate(-50%, -60%); }
