@@ -24,7 +24,6 @@
 
 <script>
 import { fetchMissions } from '../achievements/achivements.mjs'
-import { achievementsState } from '../achievements/achievementsState'
 import { ref, computed, onMounted } from 'vue'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
@@ -43,14 +42,11 @@ export default {
 
     return {
       achievements,
-      unlocked: computed(() => achievementsState.unlocked),
       background: bg,
       lg
     }
   }
 }
-
-console.log("Débloqués :", achievementsState.unlocked)
 </script>
 
 <style scoped>
