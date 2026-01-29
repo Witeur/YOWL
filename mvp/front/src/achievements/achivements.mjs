@@ -1,6 +1,6 @@
 async function fetchMissions() {
   try {
-    const response = await fetch('http://localhost:3000/config/display');
+    const response = await fetch('http://localhost:4242/config/display');
     if (!response.ok) {
       throw new Error('Erreur lors de la récupération des missions');
     }
