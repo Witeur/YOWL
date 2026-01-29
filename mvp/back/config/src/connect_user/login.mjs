@@ -2,13 +2,14 @@ import { dbconnect } from "./connect.mjs";
 import { userToken } from "./token.mjs";
 import bcrypt from "bcrypt";
 
-export async function loginUser(res, req) {
+export async function loginUser(req, res) {
     try {
         const data = req.body;
-        const connect = dbconnect();
+        const connect = await dbconnect();
 
         const querySQL = "SELECT email FROM user WHERE email= ?";
         const email = [data.email];
+        console.log(email);
         const [resultSQL] = await connect.execute(querySQL, email);
 
         if (resultSQL[0] === "") {

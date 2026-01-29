@@ -5,7 +5,6 @@ import { hashpassword } from "./hashpassword.mjs";
 export async function register(req, res) {
     try {
         const data = req.body;
-        console.log(data);
         
         const connect = await dbconnect();
 
@@ -31,7 +30,6 @@ export async function register(req, res) {
            
 
             const token = userToken(id);
-            console.log(token);
             const resultJSON = [{ "succes": true, id: id, "token": token }];
             return res.status(200).json(resultJSON);
         }
