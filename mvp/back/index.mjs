@@ -1,6 +1,10 @@
 import dotenv from 'dotenv';
 import express from 'express';
+<<<<<<< HEAD
 import router from './config/index.router.mjs';
+=======
+import { router } from './config/index.router.mjs';
+>>>>>>> 656521b (Fixed the router pathing)
 import cors from 'cors';
 dotenv.config();
 const mvp = express();
@@ -13,7 +17,11 @@ mvp.use(cors({
 }));
 mvp.use(express.json());
 
+<<<<<<< HEAD
 mvp.use("/config", router);
+=======
+mvp.use("/api", router);
+>>>>>>> 656521b (Fixed the router pathing)
 
 mvp.listen(port, () => {
   console.log(`Server running on port 4242 : http://localhost:${port}`);

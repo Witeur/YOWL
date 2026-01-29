@@ -1,6 +1,10 @@
 export async function registerUser(pseudonym, email, password) {
+<<<<<<< HEAD
   console.log(pseudonym, email, password);
   const response = await fetch("http://localhost:4242/config/register", {
+=======
+  const response = await fetch("http://localhost:4242/api/config/register", {
+>>>>>>> 656521b (Fixed the router pathing)
     method: "POST",
     headers: {
       "Content-Type": "application/json"

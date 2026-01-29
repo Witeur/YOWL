@@ -5,7 +5,10 @@ import { hashpassword } from "./hashpassword.mjs";
 export async function register(req, res) {
     try {
         const data = req.body;
+<<<<<<< HEAD
         
+=======
+>>>>>>> 656521b (Fixed the router pathing)
         const connect = await dbconnect();
 
         if (data.possword === "") {
