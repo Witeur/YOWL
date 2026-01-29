@@ -118,18 +118,10 @@
         <h2 class="popup-texte">Profil</h2>
       </div>
       <div> 
-      <p class="popup-texte-texte-name-age">Name : </p>
-      <p class="popup-texte-texte-name-age">Age : </p>
-      </div>
-      <div> 
-        <p>Mood : good</p>
-      </div>
-      <div>
-        <p>Description :  </p> </div>
+      <p class="popup-texte-texte-name-age">mail : </p>
+     </div>
       <div> </div>
-      <button class="logout-button" @click="logout">
-  Se déconnecter
-</button>
+      <button class="logout-button" @click="logout">Log out</button>
 
       <button @click="closePopup" class="X">X</button>
     </div>
@@ -187,9 +179,9 @@ export default {
   border: 2px solid rgba(255, 255, 255, 0.15);
   font-size: 22px;
   cursor: pointer;
-  margin-left: 50px;
+  margin-left: 80px;
   color: #E6E8F0;
-  border-radius:80px ;
+  border-radius:80px;
 }
 .formulaire {
   display: flex;
@@ -536,7 +528,6 @@ font-size: 2.6rem;
 
 .popup-profil{
   position: fixed;
-  margin-top: 25px;
   top: 290px;
   left: 91%;
  transform: translate(-50%, -50%);
