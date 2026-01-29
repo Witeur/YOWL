@@ -20,6 +20,8 @@ export async function registerUser(pseudonym, email, password) {
     throw new Error(data.msg || data.message || "Registration failed");
   }
 
-  console.log("Server response:", data);
+  localStorage.setItem("token", data[0].token); 
+  localStorage.setItem("userId", data[0].id);
+
   return data;
 }

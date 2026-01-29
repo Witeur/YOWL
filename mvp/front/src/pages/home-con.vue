@@ -143,17 +143,26 @@ export default {
   data() {
     return {
       assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
-    activePopup: null
+      activePopup: null
     };
   },
 
   methods: {
-   openPopup(type) {
+    openPopup(type) {
       this.activePopup = type;
     },
 
     closePopup() {
       this.activePopup = null;
+    },
+
+    logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+
+      this.activePopup = null;
+
+      this.$router.push("/login");
     }
   }
 };
@@ -166,7 +175,7 @@ export default {
   font-size: 22px;
   cursor: pointer;
   margin-left: 50px;
-  color: #E6E8F0;
+  color: #c71535;
   border-radius:80px ;
 }
 .formulaire {
