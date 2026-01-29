@@ -1,6 +1,5 @@
 export async function registerUser(pseudonym, email, password) {
-  console.log(pseudonym, email, password);
-  const response = await fetch("http://localhost:4242/config/register", {
+  const response = await fetch("http://localhost:4242/api/config/register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

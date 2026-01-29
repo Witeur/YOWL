@@ -44,14 +44,11 @@ export default {
 
     return {
       achievements,
-      unlocked: computed(() => achievementsState.unlocked),
       background: bg,
       lg
     }
   }
 }
-
-console.log("Débloqués :", achievementsState.unlocked)
 </script>
 
 <style scoped>
@@ -225,5 +222,6 @@ button:disabled {
     padding-left: 5px;
     padding-right: 5px;
   }
+}
 }
 </style>

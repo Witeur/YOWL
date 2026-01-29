@@ -82,20 +82,23 @@
   <form class="formulaire">
     <div>
       <h4>The title</h4>
-      <input type="text" placeholder="between the title" />
+      <input type="text" placeholder="between the title" v-model="Title" />
     </div>
 
     <div>
       <h4>The second title</h4>
-      <input type="text" placeholder="between the second title" />
+      <input type="text" placeholder="between the second title" v-model="Subtitle" />
     </div>
 
     <div>
       <h4>Add a comment...</h4>
-      <textarea placeholder="Write something..."  maxlength="250"></textarea>
+      <textarea placeholder="Write something..."  maxlength="250" v-model="Comment"></textarea>
     </div>
   </form>
-   <button @click="closePopup" class="X">X</button>
+  <button @click="closePopup" class="X">X</button>
+  <button @click="closePopup" type="submit" :disabled="loading" class="submit-btn">
+    {{ loading ? 'Send the Topic...' : 'Send' }}
+  </button>
 </div>
     <!-- Popup Profil -->
     <div v-if="activePopup === 'profile'" class="popup-profil">
@@ -134,6 +137,8 @@ import profile from '../assets/profile.png';
 import newpaper from '../assets/newspaper.png';
 import fire from '../assets/fire.png';
 import add from '../assets/+.png'
+import { Comment } from 'vue';
+import '../post/creatpost.mjs'
 
 export default {
   name: 'App',
@@ -145,7 +150,17 @@ export default {
     };
   },
 
-  methods: {
+  name: 'Send',
+
+  Send() {
+    return{
+      Title: '',
+      Subtitle: '',
+      Comment: '',
+    }
+  },
+
+    methods: {
     openPopup(type) {
       this.activePopup = type;
     },
@@ -167,6 +182,28 @@ export default {
 </script>
 
 <style>
+
+.submit-btn {
+
+  position: absolute;
+
+  bottom: 80px;
+
+  right: 12px;
+
+  color: #FFDE21;
+
+  background: none;
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+}
+ 
+
 .logout-button{
    background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);

@@ -5,7 +5,6 @@ import { hashpassword } from "./hashpassword.mjs";
 export async function register(req, res) {
     try {
         const data = req.body;
-        
         const connect = await dbconnect();
 
         if (data.password === "") {
