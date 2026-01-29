@@ -1,9 +1,5 @@
 import { dbconnect } from "./connect.mjs";
-<<<<<<< HEAD
 import { userToken } from "./token.mjs";
-=======
-import { token } from "./token.mjs";
->>>>>>> 656521b (Fixed the router pathing)
 import bcrypt from "bcrypt";
 
 export async function loginUser(req, res) {
