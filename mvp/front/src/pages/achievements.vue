@@ -196,4 +196,18 @@ button:disabled {
 }
 
 
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .achievement-box {
+    font-size: 0.9rem;
+    height: 2.5rem;
+  }
+
+  .box {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
 </style>
