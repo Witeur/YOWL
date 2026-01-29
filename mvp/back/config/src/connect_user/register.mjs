@@ -5,10 +5,6 @@ import { hashpassword } from "./hashpassword.mjs";
 export async function register(req, res) {
     try {
         const data = req.body;
-<<<<<<< HEAD
-        
-=======
->>>>>>> 656521b (Fixed the router pathing)
         const connect = await dbconnect();
 
         if (data.password === "") {
@@ -22,7 +18,7 @@ export async function register(req, res) {
         const nb = count[0].countEmail;
 
         if (nb > 0) {
-            result = { "success": false, "mesg": "This user is already register" };
+            const result = { "success": false, "mesg": "This user is already register" };
             return res.status(400).json(result);
         } else {
             const query2 = "INSERT INTO user (email, password, username) Values (?, ?, ?)";
