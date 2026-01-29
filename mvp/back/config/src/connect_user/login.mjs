@@ -2,7 +2,7 @@ import { dbconnect } from "./connect.mjs";
 import { userToken } from "./token.mjs";
 import bcrypt from "bcrypt";
 
-export async function loginUser(res, req) {
+export async function loginUser(req, res) {
     try {
         const data = req.body;
         const connect = dbconnect();
