@@ -12,14 +12,15 @@ export async function registerUser(pseudonym, email, password) {
     })
   });
 
-  const text = await response.json();
-  console.log(text);
-  let data;
+  const data = await response.json();
+    console.log("Server response:", data);
 
   if (!response.ok) {
     throw new Error(data.message || "Registration failed");
   }
 
-  console.log("Server response:", data);
+  localStorage.setItem("token", data[0].token); 
+  localStorage.setItem("userId", data[0].id);
+
   return data;
 }

@@ -143,17 +143,26 @@ export default {
   data() {
     return {
       assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
-    activePopup: null
+      activePopup: null
     };
   },
 
   methods: {
-   openPopup(type) {
+    openPopup(type) {
       this.activePopup = type;
     },
 
     closePopup() {
       this.activePopup = null;
+    },
+
+    logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+
+      this.activePopup = null;
+
+      this.$router.push("/login");
     }
   }
 };
