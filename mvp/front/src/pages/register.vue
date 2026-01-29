@@ -98,7 +98,6 @@ export default {
           this.password
         )
 
-        alert('Account created successfully')
         this.$router.push('/home')
 
       } catch (err) {
