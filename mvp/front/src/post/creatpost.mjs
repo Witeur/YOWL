@@ -1,26 +1,30 @@
-export async function registerUser(pseudonym, email, password) {
-  console.log(pseudonym, email, password);
-  const response = await fetch("http://localhost:4242/config/register", {
+export async function sendTopicRequest(title, sub_title, content) {
+  const response = await fetch("http://localhost:4242/config/createpost", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${localStorage.getItem("token")}`
     },
     body: JSON.stringify({
-      pseudonym,
-      email,
-      password
+      title,
+      sub_title,
+      content,
     })
   });
 
-  const data = await response.json();
-  console.log(data)
+  let data;
 
-  if (!response.ok) {
-    throw new Error(data.msg || data.message || "Registration failed");
+  try {
+    data = await response.json();
+  } catch (e) {
+    throw new Error("The server returned a non‑JSON response (likely a 500 Internal Server Error).");
   }
 
-  localStorage.setItem("token", data[0].token); 
-  localStorage.setItem("userId", data[0].id);
+  console.log("Backend response:", data);
+
+  if (!response.ok) {
+    throw new Error(data.msg || data.message || "Failed to send the topic.");
+  }
 
   return data;
 }
