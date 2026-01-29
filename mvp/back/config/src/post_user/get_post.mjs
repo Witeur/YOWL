@@ -1,5 +1,5 @@
 
-import { dbconnect } from './connect.mjs'
+import { dbconnect } from '../connect_user/connect.mjs'
 
 export async function getpost (req, res) {
   try {

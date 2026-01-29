@@ -12,11 +12,12 @@
     <div class="box">
     <div
   v-for="achievement in achievements"
-  :key="achievement.id"
+  :key="achievement.mission_id"
   class="achievement-box"
-  :class="{ locked: !unlocked.includes(achievement.id) }"
+  :class="{ locked: !unlocked.includes(achievement.mission_id) }"
 >
-  {{ achievement.title }}
+ <strong>{{ achievement.title }}</strong>
+  <span>{{ achievement.description }}</span>
 </div>
   </div>
     </div>
@@ -24,6 +25,7 @@
 
 <script>
 import { fetchMissions } from '../achievements/achivements.mjs'
+import { achievementsState } from '../achievements/achievementsState'
 import { ref, computed, onMounted } from 'vue'
 import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
@@ -173,18 +175,21 @@ button:disabled {
 .achievement-box {
   margin-left: 40px;
   width: 80vw;
-  height: 2.5rem;
   background-color: #ffde21;
 
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  flex-direction: column;   
+  align-items: flex-start;
+  justify-content: center;
 
   font-family: "Rajdhani";
   font-size: 1.2rem;
   font-weight: 600;
-  padding-left: 20px;
+
+  padding: 10px 20px;       
+  gap: 4px;                 
 }
+
 
 .achievement-box.locked {
   background-color: #999;
