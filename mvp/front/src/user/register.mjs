@@ -13,11 +13,11 @@ export async function registerUser(pseudonym, email, password) {
   });
 
   const text = await response.json();
-  console.log(text);
+  console.log(text)
   let data;
 
   if (!response.ok) {
-    throw new Error(data.message || "Registration failed");
+    throw new Error(data.msg || data.message || "Registration failed");
   }
 
   console.log("Server response:", data);

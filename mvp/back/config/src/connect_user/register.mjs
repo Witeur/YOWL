@@ -20,7 +20,7 @@ export async function register(req, res) {
         const nb = count[0].countEmail;
 
         if (nb > 0) {
-            result = { "success": false, "mesg": "This user is already register" };
+            const result = { "success": false, "mesg": "This user is already register" };
             return res.status(400).json(result);
         } else {
             const query2 = "INSERT INTO user (email, password, username) Values (?, ?, ?)";
