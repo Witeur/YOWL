@@ -5,7 +5,7 @@ import bcrypt from "bcrypt";
 export async function loginUser(req, res) {
     try {
         const data = req.body;
-        const connect = dbconnect();
+        const connect = await dbconnect();
 
         const querySQL = "SELECT email FROM user WHERE email= ?";
         const email = [data.email];
@@ -32,6 +32,7 @@ export async function loginUser(req, res) {
 
 
     } catch (error) {
+        console.error("Register error:", error)
         const resultJSON = { "success": false, "msg": "error" };
         return res.status(500).json(resultJSON);
     }
