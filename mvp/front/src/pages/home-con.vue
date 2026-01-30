@@ -59,7 +59,13 @@
         <div class="box-history-feed"></div>
       </div>
       <div class="middle-space"></div>
-      <div class="right-box"></div>
+      <div class="right-box">
+        <div v-for="value in topics" :key="value.id">
+          <h2>{{ value.title }}</h2>
+          <h3>{{ value.sub_title }}</h3>
+          <p>{{ value.content }}</p>
+        </div>
+      </div>
       <div class="middle-space"></div>
     </div>
     <!-- Overlay -->
@@ -137,10 +143,11 @@ import newpaper from '../assets/newspaper.png';
 import fire from '../assets/fire.png';
 import add from '../assets/+.png'
 import { sendTopicRequest } from '../post/creatpost.mjs';
+import { getTopics } from '../post/displayPost.mjs';
 
 export default {
   name: 'App',
-
+ 
   data() {
     return {
       assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
@@ -148,51 +155,61 @@ export default {
       title: '',
       sub_title: '',
       content: '',
-      loading: false
+      loading: false,
+      topics: []
     };
   },
-
+ 
+  async mounted() {
+    try {
+      this.topics = await getTopics()
+      console.log("Topics reçus :", this.topics)
+    } catch (err) {
+      console.error("Erreur lors du GET :", err)
+    }
+  },
+ 
   methods: {
-   openPopup(type) {
+    openPopup(type) {
       this.activePopup = type;
     },
-
+ 
     closePopup() {
       this.activePopup = null;
     },
-
+ 
     logout() {
       localStorage.removeItem("token");
       localStorage.removeItem("userId");
       this.activePopup = null;
       this.$router.push("/login");
     },
-
+ 
     async sendTopic() {
       this.loading = true;
-
+ 
       try {
         const data = await sendTopicRequest(
           this.title,
           this.sub_title,
-          this.content
+          this.content,
         );
-
+ 
         console.log("Topic envoyé :", data);
         this.closePopup();
-
+ 
         this.title = "";
         this.sub_title = "";
         this.comment = "";
       } catch (err) {
         console.error("Erreur :", err);
       }
-
+ 
       this.loading = false;
     }
-
   }
 };
+ 
 </script>
 
 <style>
