@@ -30,7 +30,7 @@ export async function register(req, res) {
            
 
             const token = userToken(id);
-            const resultJSON = [{ "succes": true, id: id, "token": token }];
+            const resultJSON = { "succes": true, id: id, "token": token };
             return res.status(200).json(resultJSON);
         }
     } catch (error) {

@@ -30,7 +30,6 @@ export async function loginUser(req, res) {
         return res.status(200).json({ token: tok, id: user.id, success: true });
 
     } catch (error) {
-        console.error("Login error:", error);
         return res.status(500).json({ success: false, msg: "Server error" });
     }
 }

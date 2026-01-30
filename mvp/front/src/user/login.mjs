@@ -19,7 +19,6 @@ export async function loginUser(email, password) {
   localStorage.setItem("token", data.token); 
   localStorage.setItem("userId", data.id);
 
-  console.log("Token being sent:", localStorage.getItem("token"));
-  
+
   return data;
 }
