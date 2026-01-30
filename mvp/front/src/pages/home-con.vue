@@ -78,23 +78,29 @@
   <!-- Popup Crate a custom Topic -->
 <div v-if="activePopup === 'topic'" class="popup-create">
   <h3>Create a custom Topic</h3>
+<form class="formulaire" @submit.prevent="addTopic">
+  <div>
+    <h4>The title</h4>
+    <input type="text" v-model="topic.title" placeholder="between the title" />
+  </div>
 
-  <form class="formulaire">
-    <div>
-      <h4>The title</h4>
-      <input type="text" placeholder="between the title" />
-    </div>
+  <div>
+    <h4>The second title</h4>
+    <input type="text" v-model="topic.subtitle" placeholder="between the second title" />
+  </div>
 
-    <div>
-      <h4>The second title</h4>
-      <input type="text" placeholder="between the second title" />
-    </div>
+  <div>
+    <h4>Add a comment...</h4>
+    <textarea
+      v-model="topic.comment"
+      placeholder="Write something..."
+      maxlength="250"
+    ></textarea>
+  </div>
 
-    <div>
-      <h4>Add a comment...</h4>
-      <textarea placeholder="Write something..."  maxlength="250"></textarea>
-    </div>
-  </form>
+  <button type="submit">Create</button>
+</form>
+
    <button @click="closePopup" class="X">X</button>
 </div>
     <!-- Popup Profil -->
@@ -167,17 +173,19 @@ export default {
 </script>
 
 <style>
-.logout-button{
-   background: none;
+
+.logout-button {
+  position: relative;
+  left: 30%;
+  transform: translateX(-50%);
+  background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);
   font-size: 22px;
   cursor: pointer;
-  margin-left: 50px;
+  margin-left: 0;
   color: #c71535;
-  border-radius:80px ;
+  border-radius: 80px;
 }
-
-
 .formulaire {
   display: flex;
   flex-direction: column;
@@ -535,8 +543,8 @@ font-size: 2.6rem;
   transform: translate(-50%, -50%);
 
   width: 280px;
-  min-height: 220px;      /* 👈 petit mais suffisant */
-  padding: 16px 16px 56px; /* 👈 espace pour le bouton */
+  min-height: 220px; 
+  padding: 16px 16px 56px;
 
   background: rgba(10, 16, 40, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.15);
