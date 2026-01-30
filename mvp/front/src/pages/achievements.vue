@@ -44,6 +44,7 @@ export default {
 
     return {
       achievements,
+      unlocked: computed(() => achievementsState.unlocked), 
       background: bg,
       lg
     }
