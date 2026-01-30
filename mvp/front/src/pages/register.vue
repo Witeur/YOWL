@@ -52,7 +52,7 @@
       </button>
     </form>
 
-    <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="error" class="error">Error, could not register</p>
     </div>
   </div>
 </template>

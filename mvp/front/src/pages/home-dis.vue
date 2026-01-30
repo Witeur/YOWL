@@ -50,7 +50,7 @@
     <!-- Popup Notification -->
     <div v-if="activePopup === 'notification'" class="popup-notifacation">
       <h3>Notifications</h3>
-      <p>Aucune notification pour le moment.</p>
+      <p>No notifications for now.</p>
       <button @click="closePopup"class="X">X</button>
     </div>
 
@@ -63,8 +63,8 @@
         <h2 class="popup-texte">Profil</h2>
       </div>
       <div> 
-      <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 18</p>
+      <p class="popup-texte-texte-name-age">Name : John</p>
+      <p class="popup-texte-texte-name-age">Age : 21</p>
       </div>
       <div> 
         <p>Mood : good</p>

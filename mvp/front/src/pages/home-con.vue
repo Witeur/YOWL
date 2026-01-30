@@ -72,7 +72,7 @@
     <!-- Popup Notification -->
     <div v-if="activePopup === 'notification'" class="popup-notifacation">
       <h3>Notifications</h3>
-      <p>Aucune notification pour le moment.</p>
+      <p>No notifications for now.</p>
       <button @click="closePopup"class="X">X</button>
     </div>
   <!-- Popup Crate a custom Topic -->
@@ -103,14 +103,14 @@
         <div class="popup-avatar">
           <img :src="assets.profile" class="popup-avatar-img" alt="Avatar utilisateur" />
         </div>
-        <h2 class="popup-texte">Profil</h2>
+        <h2 class="popup-texte">Profile</h2>
       </div>
       <div> 
-      <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 8</p>
+      <p class="popup-texte-texte-name-age">Name : John</p>
+      <p class="popup-texte-texte-name-age">Age : 21</p>
       </div>
       <div> 
-        <p>Mood : good</p>
+        <p>Mood : Good</p>
       </div>
       <div>
         <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
