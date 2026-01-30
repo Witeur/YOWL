@@ -66,6 +66,7 @@ import { registerUser } from '../user/register.mjs'
 export default {
   name: 'Register',
 
+
   data() {
     return {
       pseudonym: '',
