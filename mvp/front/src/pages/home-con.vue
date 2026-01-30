@@ -163,7 +163,6 @@ export default {
   async mounted() {
     try {
       this.topics = await getTopics()
-      console.log("Topics reçus :", this.topics)
     } catch (err) {
       console.error("Erreur lors du GET :", err)
     }

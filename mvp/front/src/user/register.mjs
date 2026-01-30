@@ -1,5 +1,4 @@
 export async function registerUser(pseudonym, email, password) {
-  console.log(pseudonym, email, password);
   const response = await fetch("http://localhost:4242/config/register", {
     method: "POST",
     headers: {
@@ -13,7 +12,7 @@ export async function registerUser(pseudonym, email, password) {
   });
 
   const data = await response.json();
-  console.log(data)
+
 
   if (!response.ok) {
     throw new Error(data.msg || data.message || "Registration failed");
