@@ -46,6 +46,7 @@ import '../pages/styles/main.css'
 import bg from '../assets/photo-background.png'
 import lg from '../assets/logo-social-network.png'
 import { loginUser } from "../user/login.mjs"
+import { unlockAchievement } from "../achievements/unlockachievement.mjs"
 
 export default {
   name: 'Login',
@@ -60,6 +61,7 @@ export default {
       lg: lg
     }
   },
+ 
 
   methods: {
     async handleLogin() {
@@ -68,22 +70,18 @@ export default {
       this.loading = true
 
       try {
-        await loginUser(
-          this.email,
-          this.password
-        )
+    await loginUser(this.email, this.password)
 
-        alert('Account created successfully')
-        this.$router.push('/home')
-
-      } catch (err) {
-        this.error = err.message
-      } finally {
-        this.loading = false
-      }
-    }
+    await unlockAchievement(2)
+    this.$router.push('/home')
+  } catch (err) {
+    this.error = err.message
+  } finally {
+    this.loading = false
   }
 }
+    }
+  }
       
 </script>
 

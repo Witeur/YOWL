@@ -15,6 +15,11 @@ export async function loginUser(email, password) {
   if (!response.ok) {
     throw new Error(data.msg || data.message || "Login failed");
   }
+  
+  localStorage.setItem("token", data.token); 
+  localStorage.setItem("userId", data.id);
 
+  console.log("Token being sent:", localStorage.getItem("token"));
+  
   return data;
 }

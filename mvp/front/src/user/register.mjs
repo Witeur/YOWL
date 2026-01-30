@@ -18,9 +18,12 @@ export async function registerUser(pseudonym, email, password) {
   if (!response.ok) {
     throw new Error(data.msg || data.message || "Registration failed");
   }
+  
+  localStorage.setItem("token", data.token); 
+  localStorage.setItem("userId", data.id);
 
-  localStorage.setItem("token", data[0].token); 
-  localStorage.setItem("userId", data[0].id);
+  console.log("Token being sent:", localStorage.getItem("token"));
+
 
   return data;
 }

@@ -1,33 +1,27 @@
-import jwt from "jsonwebtoken";
+import jwt from "jsonwebtoken"
 
 export async function midWare(req, res, next) {
-    const token = req.header("Authorization");
-    const id = req.header("id");
+    let token = req.header("Authorization");
     const secret = process.env.SECRET;
 
-    if(!token) {
-        const resultJSON = {"success": false, "msg": "No token"};
-        return res.status(400).json(resultJSON);
+    if (!token) {
+        return res.status(400).json({ success: false, msg: "No token" });
     }
-    if(token.startWith("Bearer")) {
+
+    if (token.startsWith("Bearer ")) {
         token = token.slice(7);
     }
+
     try {
-        const decode = jwt.verify(token, secret);
-        if(!decode || !decode.user_id) {
-            const resultJSON = {"succes": false, "msg": "token not valid"}
-            return res.status(400).json(resultJSON);
-        }
-        if(parseInt(id) === decode.user_id) {
-            next() 
-        } else {
-            const resultJSON = {"succes": false, "msg": "token not valid"}
-            return res.status(400).json(resultJSON);
+        const decoded = jwt.verify(token, secret);
+        if (!decoded || !decoded.user_id) {
+            return res.status(400).json({ success: false, msg: "token not valid" });
         }
 
-    } catch(error) {
-        const resultJSON = {"succes": true,"msg": "token not valid"}
-        return res.status(500).json(resultJSON);
+        req.userId = decoded.user_id; 
+        next(); 
+    } catch (error) {
+        console.error("JWT verify error:", error);
+        return res.status(401).json({ success: false, msg: "token not valid" });
     }
-
 }
