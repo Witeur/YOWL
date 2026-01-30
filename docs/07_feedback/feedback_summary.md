@@ -12,7 +12,6 @@
 ## Utilisateur 2 - Gregory
 
 > Dans l’ensemble, l’application est facile à comprendre et ne donne pas une impression de surcharge.  
-> Publier du contenu est rapide et simple.  
 > En revanche, je n’étais pas toujours sûr que mes actions avaient bien été prises en compte, notamment pour les succès.  
 > Des retours visuels ou de petites notifications après certaines actions rendraient l’expérience plus rassurante.
 
