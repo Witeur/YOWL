@@ -5,11 +5,7 @@
       <span>Quest Network</span>
 
       <div class="search-container">
-        <input
-          type="text"
-          placeholder="No girlfriend ?"
-          class="search-bar"
-        />
+        <input type="text" placeholder="No girlfriend ?" class="search-bar" />
         <button class="search-button">🔍</button>
       </div>
 
@@ -66,54 +62,58 @@
       <div class="right-box"></div>
       <div class="middle-space"></div>
     </div>
-        <!-- Overlay -->
+    <!-- Overlay -->
     <div v-if="activePopup" class="overlay" @click="closePopup"></div>
 
     <!-- Popup Notification -->
     <div v-if="activePopup === 'notification'" class="popup-notifacation">
       <h3>Notifications</h3>
       <p>Aucune notification pour le moment.</p>
-      <button @click="closePopup"class="X">X</button>
+      <button @click="closePopup" class="X">X</button>
     </div>
-  <!-- Popup Crate a custom Topic -->
-<div v-if="activePopup === 'topic'" class="popup-create">
-  <h3>Create a custom Topic</h3>
+    <!-- Popup Crate a custom Topic -->
+    <div v-if="activePopup === 'topic'" class="popup-create">
+      <h3>Create a custom Topic</h3>
 
-  <form class="formulaire">
-    <div>
-      <h4>The title</h4>
-      <input type="text" placeholder="between the title" />
-    </div>
+      <form class="formulaire">
+        <div>
+          <h4>The title</h4>
+          <input type="text" placeholder="between the title" v-model="title" />
+        </div>
 
-    <div>
-      <h4>The second title</h4>
-      <input type="text" placeholder="between the second title" />
-    </div>
+        <div>
+          <h4>The second title</h4>
+          <input type="text" placeholder="between the second title" v-model="sub_title" />
+        </div>
 
-    <div>
-      <h4>Add a comment...</h4>
-      <textarea placeholder="Write something..."></textarea>
+        <div>
+          <h4>Add a comment...</h4>
+          <textarea placeholder="Write something..." maxlength="250" v-model="content"></textarea>
+        </div>
+      </form>
+      <button @click="closePopup" class="X">X</button>
+      <button @click="sendTopic" :disabled="loading" class="submit-btn">
+        {{ loading ? 'Send the Topic...' : 'Send' }}
+      </button>
     </div>
-  </form>
-   <button @click="closePopup" class="X">X</button>
-</div>
     <!-- Popup Profil -->
     <div v-if="activePopup === 'profile'" class="popup-profil">
-      <div> 
+      <div>
         <div class="popup-avatar">
           <img :src="assets.profile" class="popup-avatar-img" alt="Avatar utilisateur" />
         </div>
         <h2 class="popup-texte">Profil</h2>
       </div>
-      <div> 
-      <p class="popup-texte-texte-name-age">Name : Enzo</p>
-      <p class="popup-texte-texte-name-age">Age : 8</p>
+      <div>
+        <p class="popup-texte-texte-name-age">Name : Enzo</p>
+        <p class="popup-texte-texte-name-age">Age : 8</p>
       </div>
-      <div> 
+      <div>
         <p>Mood : good</p>
       </div>
       <div>
-        <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p> </div>
+        <p>Description : ☟⚐🕈 🕈⚐☠👎☜☼☞🕆☹. </p>
+      </div>
       <div> </div>
       <button class="logout-button" @click="logout">
   Se déconnecter
@@ -136,6 +136,7 @@ import profile from '../assets/profile.png';
 import newpaper from '../assets/newspaper.png';
 import fire from '../assets/fire.png';
 import add from '../assets/+.png'
+import { sendTopicRequest } from '../post/creatpost.mjs';
 
 export default {
   name: 'App',
@@ -143,7 +144,11 @@ export default {
   data() {
     return {
       assets: { logo, bg, notification, setting, trophy, profile, newpaper, fire, add },
-    activePopup: null
+      activePopup: null,
+      title: '',
+      sub_title: '',
+      content: '',
+      loading: false
     };
   },
 
@@ -154,20 +159,72 @@ export default {
 
     closePopup() {
       this.activePopup = null;
+    },
+
+    logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("userId");
+      this.activePopup = null;
+      this.$router.push("/login");
+    },
+
+    async sendTopic() {
+      this.loading = true;
+
+      try {
+        const data = await sendTopicRequest(
+          this.title,
+          this.sub_title,
+          this.content
+        );
+
+        console.log("Topic envoyé :", data);
+        this.closePopup();
+
+        this.title = "";
+        this.sub_title = "";
+        this.comment = "";
+      } catch (err) {
+        console.error("Erreur :", err);
+      }
+
+      this.loading = false;
     }
+
   }
 };
 </script>
 
 <style>
-.logout-button{
-   background: none;
+.submit-btn {
+
+  position: absolute;
+
+  bottom: 80px;
+
+  right: 12px;
+
+  color: #FFDE21;
+
+  background: none;
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+}
+
+
+.logout-button {
+  background: none;
   border: 2px solid rgba(255, 255, 255, 0.15);
   font-size: 22px;
   cursor: pointer;
   margin-left: 50px;
-  color: #E6E8F0;
-  border-radius:80px ;
+  color: #c71535;
+  border-radius: 80px;
 }
 .formulaire {
   display: flex;
@@ -210,16 +267,19 @@ export default {
   cursor: pointer;
 }
 
-.popup-texte-texte-name-age{
-text-align: center;
+.popup-texte-texte-name-age {
+  text-align: center;
 
 }
-.icon{
+
+.icon {
   height: 60%;
 }
-.icon-large{
+
+.icon-large {
   height: 120%;
 }
+
 .container {
   position: fixed;
   top: 0;
@@ -310,11 +370,12 @@ text-align: center;
   margin-left: auto;
   margin-right: auto;
 }
-.search-icon{
-height: 10px;
-width: 20px;
-position: center;
-font-size: 2.6rem;
+
+.search-icon {
+  height: 10px;
+  width: 20px;
+  position: center;
+  font-size: 2.6rem;
 }
 
 
@@ -409,11 +470,12 @@ font-size: 2.6rem;
   border-right: none;
   border-top: none;
   cursor: pointer;
-    display: flex; 
-  align-items: center; 
-  justify-content: center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
+
 .button-popular {
   margin-top: 0;
   width: 100%;
@@ -425,9 +487,9 @@ font-size: 2.6rem;
   border-right: none;
   border-top: none;
   cursor: pointer;
-    display: flex; 
-  align-items: center; 
-  justify-content: center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -442,9 +504,9 @@ font-size: 2.6rem;
   border-right: none;
   border-top: none;
   cursor: pointer;
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -463,17 +525,19 @@ font-size: 2.6rem;
   font-size: 1.4rem;
   color: white;
 }
+
 .button-popular span {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.button-topic span{
+.button-topic span {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .topic-text {
   margin: 0;
   font-size: 1rem;
@@ -483,25 +547,26 @@ font-size: 2.6rem;
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
   z-index: 10;
 }
 
 .popup-notifacation {
-    position: fixed;
+  position: fixed;
   top: 220px;
   left: 91%;
   transform: translate(-50%, -50%);
   background: rgba(10, 16, 40, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 20px;
   border-radius: 12px;
   color: white;
   min-width: 280px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   z-index: 11;
   animation: fadeIn 0.2s ease-out;
 }
+
 .popup-create {
   position: fixed;
   top: 50%;
@@ -514,8 +579,8 @@ font-size: 2.6rem;
   color: white;
   width: 360px;
   max-width: 90vw;
-  z-index: 20; 
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  z-index: 20;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
 
 
@@ -523,14 +588,20 @@ font-size: 2.6rem;
   position: fixed;
   top: 290px;
   left: 91%;
- transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+
+  width: 280px;
+  min-height: 220px;
+  /* 👈 petit mais suffisant */
+  padding: 16px 16px 56px;
+  /* 👈 espace pour le bouton */
+
   background: rgba(10, 16, 40, 0.75);
     border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 20px;
   border-radius: 12px;
   color: white;
-  min-width: 280px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   z-index: 1000;
   animation: fadeIn 0.2s ease-out;
 }
@@ -550,28 +621,103 @@ font-size: 2.6rem;
 
 .popup-texte {
   display: flex;
-  justify-content: center; 
+  justify-content: center;
   gap: 10px;
   text-align: center;
 }
 
 .popup-texte p {
-  margin: 0; 
+  margin: 0;
 }
 
 
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translate(-50%, -60%); }
-  to   { opacity: 1; transform: translate(-50%, -50%); }
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
 }
 
-@media (max-width: 1100px) {
-  .left-box {
-    display: none;
+@media (max-width: 768px) {
+
+
+  .bottom-row {
+    display: flex;
+    flex-direction: row;
   }
+
+
+  .left-box {
+    flex: 0 0 56px;
+    min-width: 56px;
+    margin-top: 20px;
+  }
+
+  /* .left-box h2,
+  .left-box h3,
+  .left-box span {
+    display: none;
+  } */
+
+  .icon-new {
+    height: 26px;
+  }
+
+  .button-new,
+  .button-popular,
+  .button-topic {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .middle-space {
+    flex: 0 0 4px;
+  }
+
   .right-box {
-    width: 100%;
+    flex: 1;
+    margin-top: 20px;
+    min-width: 0;
+  }
+
+
+  .headband {
+    font-size: 1.4rem;
+    padding: 8px 12px;
+  }
+
+  .my-image {
+    width: 60px;
+  }
+
+
+  .search-container {
+    position: static;
+    width: 90%;
+    margin: 8px auto;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .left-box {
+    flex: 0 0 50px;
+  }
+
+  .icon-new {
+    height: 24px;
+  }
+
+  .right-buttons button {
+    width: 2rem;
+    height: 2rem;
   }
 }
 </style>
