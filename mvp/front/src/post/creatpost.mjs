@@ -25,7 +25,6 @@ export async function sendTopicRequest(title, sub_title, content) {
     throw new Error("The server returned a non‑JSON response (likely a 500 Internal Server Error).");
   }
 
-  console.log("Backend response:", data);
 
   if (!response.ok) {
     throw new Error(data.msg || data.message || "Failed to send the topic.");

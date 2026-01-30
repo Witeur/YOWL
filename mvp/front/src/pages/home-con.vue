@@ -193,8 +193,6 @@ export default {
           this.sub_title,
           this.content,
         );
- 
-        console.log("Topic envoyé :", data);
         this.topics = await getTopics();
         this.closePopup();
  
