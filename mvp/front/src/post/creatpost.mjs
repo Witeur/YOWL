@@ -3,12 +3,13 @@ export async function sendTopicRequest(title, sub_title, content) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${localStorage.getItem("token")}`
+      "Authorization": `Bearer ${localStorage.getItem("token")}`,
+      "id": localStorage.getItem("userId")
     },
     body: JSON.stringify({
       title,
       sub_title,
-      content,
+      content
     })
   });
 
