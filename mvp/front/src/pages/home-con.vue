@@ -59,7 +59,15 @@
         <div class="box-history-feed"></div>
       </div>
       <div class="middle-space"></div>
-      <div class="right-box"></div>
+      <div class="right-box">
+
+        <div v-if="selectedTopic">
+          <h2>{{ selectedTopic.title }}</h2>
+          <h3>{{ selectedTopic.sub_title }}</h3>
+          <p>{{ selectedTopic.content }}</p>
+        </div>
+
+      </div>
       <div class="middle-space"></div>
     </div>
     <!-- Overlay -->
@@ -146,8 +154,18 @@ export default {
       title: '',
       sub_title: '',
       content: '',
-      loading: false
+      loading: false,
+      topics: []
     };
+  },
+
+  async mounted() {
+    try {
+      this.topics = await getTopics()
+      console.log("Topics reçus :", this.topics)
+    } catch (err) {
+      console.error("Erreur lors du GET :", err)
+    }
   },
 
   methods: {
@@ -188,9 +206,9 @@ export default {
 
       this.loading = false;
     }
-
   }
 };
+
 </script>
 
 <style>
